@@ -771,6 +771,7 @@
   .qr-modal-code { display: inline-block; background: #f6f7f9; border-radius: 16px; padding: 14px; line-height: 0; }
   .qr-modal-code img { display: block; width: 176px; height: 176px; }
 </style>
+<style id="soon-pill-css">.soon-pill{display:inline-flex;align-items:center;gap:6px;margin:0 0 18px;padding:5px 12px 5px 10px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:13px;font-weight:600;line-height:1.2;letter-spacing:.01em;box-shadow:0 0 0 1px rgba(75,75,200,.18) inset}.soon-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#5B5BD6}</style>
 </head>
 <body>
 
@@ -828,15 +829,15 @@
           <div class="mega-menu">
             <div class="mega-grid">
               <div class="mega-feature">
-                <h4>Business Banking</h4>
-                <p>Manage your business finances at every stage of growth.</p>
+                <h4>Business Banking<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Coming soon</span></h4>
+                <p>Launching soon — manage your business finances at every stage of growth.</p>
                 <div class="mega-feature-item"><h5>Books</h5><p>AI-powered accounting software</p></div>
                 <div class="mega-feature-item"><h5>Payroll</h5><p>Pay your team, file taxes</p></div>
-                <a class="mega-cta" href="https://app.raushco.com/auth/initiate-otp">Try the demo <span class="arrow">&#8599;</span></a>
+                <a class="mega-cta" href="../contact/index.html">Get early access <span class="arrow">&rarr;</span></a>
               </div>
               <div class="mega-col">
                 <h4>Banking &amp; More</h4>
-                <p>Apply for business accounts, earn yield, and access capital.</p>
+                <p>Business accounts, yield, and capital — coming soon.</p>
                 <span class="mega-label">Products</span>
                 <a href="../business-banking/index.html">Checking &amp; Savings</a>
                 <a href="../working-capital-loans/index.html">Working Capital Loans</a>
@@ -955,10 +956,10 @@
                 <a href="#">Switch to Raushco</a>
               </div>
             </div>
-            <a class="mega-foot" href="../contact/index.html"><span><h4>Contact us <span class="arrow">&rarr;</span></h4></span></a>
+            <a class="mega-foot" href="/contact/"><span><h4>Contact us <span class="arrow">&rarr;</span></h4></span></a>
           </div>
         </div>
-        <a href="../pricing/index.html">Pricing</a>
+        <a href="../pricing/index.html" data-hidden-nav="pricing" style="display:none!important">Pricing</a>
       </div>
       <div class="nav-cta">
         <a class="btn btn-ghost" href="https://dev.raushco.com/login">Log in</a>
@@ -984,7 +985,7 @@
       <a href="../loan-against-fd/index.html">Loan Against FD</a>
       <a href="../gold-loan/index.html">Gold Loan</a>
       <a href="../personal-banking/index.html">Personal Banking</a>
-      <span class="mega-label" style="margin:12px 0 8px;">Business</span>
+      <span class="mega-label" style="margin:12px 0 8px;">Business<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Coming soon</span></span>
       <a href="../business-banking/index.html">Checking &amp; Savings</a>
       <a href="../working-capital-loans/index.html">Working Capital Loans</a>
       <a href="../venture-debt/index.html">Venture Debt</a>
@@ -1011,7 +1012,7 @@
       <a href="../jobs/index.html">Careers</a>
       <a href="../partnerships/index.html">Partnerships</a>
       <a href="../contact/index.html">Contact us</a>
-      <a href="../pricing/index.html">Pricing</a>
+      <a href="../pricing/index.html" data-hidden-nav="pricing" style="display:none!important">Pricing</a>
       <a class="btn btn-ghost" href="https://dev.raushco.com/login">Log in</a>
       <a class="btn btn-primary" href="https://dev.raushco.com/create-account">Open account</a>
     </div>
@@ -1022,19 +1023,20 @@
   
   <section class="bb-hero sm-hero-beige" id="top">
     <div class="bb-hero-inner">
+      <span class="soon-pill">Coming soon</span>
       <h1>Expense management that runs itself</h1>
-      <p class="bb-hero-sub">Self-enforcing budgets, employee reimbursements, and cards for your whole team — all in one place.</p>
+      <p class="bb-hero-sub">Self-enforcing budgets, employee reimbursements, and cards for your whole team — all in one place. Launching soon.</p>
       <div class="bb-hero-cta">
-        <form class="bb-email-pill" onsubmit="return false;">
+        <form class="bb-email-pill" onsubmit="location.href='../contact/index.html';return false;">
           <label for="smEmail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Email address</label>
           <input id="smEmail" type="email" placeholder="Enter your email" required>
-          <button type="submit" class="btn btn-primary">Open account</button>
+          <button type="submit" class="btn btn-primary">Get early access</button>
         </form>
         <a class="bb-cta-secondary" href="#controls-policies">Explore spend</a>
       </div>
     </div>
     <div class="sm-hero-card" aria-hidden="true">
-      <img src="../assets/images/car-netflix-limit.png" alt="Raushco spend management">
+      <img src="../assets/images/ui/biz-dash-h.jpg" alt="Raushco spend management">
     </div>
   </section>
 
@@ -1046,9 +1048,9 @@
         <p>Automate the admin work as your team grows, with spend policies that enforce themselves.</p>
       </div>
       <div class="sm-slider-track reveal">
-        <div class="sm-slider-card"><img src="../assets/images/acc-accounts-sidebar.png" alt="Raushco department and team management"></div>
-        <div class="sm-slider-card"><img src="../assets/images/acc-tax-transfer.png" alt="Raushco receipt matching"></div>
-        <div class="sm-slider-card"><img src="../assets/images/raushco-dashboard.png" alt="Raushco spend overview"></div>
+        <div class="sm-slider-card"><img src="../assets/images/ui/biz-permissions-w.jpg" alt="Raushco department and team management"></div>
+        <div class="sm-slider-card"><img src="../assets/images/ui/biz-expense-w.jpg" alt="Raushco receipt matching"></div>
+        <div class="sm-slider-card"><img src="../assets/images/ui/biz-dash-w.jpg" alt="Raushco spend overview"></div>
       </div>
     </div>
   </section>
@@ -1061,7 +1063,7 @@
         <p>Raushco's expense tools live right alongside your banking, and get smarter the more you use them.</p>
       </div>
       <div class="sm-pair-row reveal">
-        <div class="sm-pair-media"><img src="../assets/images/car-zomato-insights.png" alt="Raushco spend insights dashboard"></div>
+        <div class="sm-pair-media"><img src="../assets/images/ui/biz-dash-p.jpg" alt="Raushco spend insights dashboard"></div>
         <div class="sm-pair-text">
           <h3>See the spend patterns shaping your business</h3>
           <p>Dive into your financial trends with a dashboard right next to your banking.</p>
@@ -1074,7 +1076,7 @@
           <p>Ask about any transaction or trend and get a straight answer from your own data — no separate dashboard to learn.</p>
           <a class="bb-cta-pill" href="#">Learn more</a>
         </div>
-        <div class="sm-pair-media"><img src="../assets/images/acc-savings-dashboard.png" alt="Raushco transaction search"></div>
+        <div class="sm-pair-media"><img src="../assets/images/ui/biz-accounting-p.jpg" alt="Raushco transaction search"></div>
       </div>
     </div>
   </section>
@@ -1085,10 +1087,10 @@
       <div class="sm-section-head reveal">
         <h2>Accounting that keeps up with you</h2>
         <p>Connect your accounting software and cut the manual work for your finance team.</p>
-        <a class="bb-cta-pill" href="https://app.raushco.com/auth/initiate-otp">Sync your accounting</a>
+        <a class="bb-cta-pill" href="mailto:contact@raushco.com">Sync your accounting</a>
       </div>
       <div class="sm-pair-row reveal">
-        <div class="sm-pair-media"><img src="../assets/images/acc-tax-transfer.png" alt="Raushco accounting rule builder"></div>
+        <div class="sm-pair-media"><img src="../assets/images/ui/biz-accounting-p.jpg" alt="Raushco accounting rule builder"></div>
         <div class="sm-pair-text">
           <h3>Set the rules once</h3>
           <p>Automate expense coding with rules based on budget, merchant, category, and more.</p>
@@ -1099,7 +1101,7 @@
           <h3>Smarter with every transaction</h3>
           <p>Categorization that learns from your own history, so entries get more accurate the more you use it.</p>
         </div>
-        <div class="sm-pair-media"><img src="../assets/images/raushco-dashboard-overlay.png" alt="Raushco transaction categorization"></div>
+        <div class="sm-pair-media"><img src="../assets/images/ui/biz-accounting-p.jpg" alt="Raushco transaction categorization"></div>
       </div>
     </div>
   </section>
@@ -1110,10 +1112,10 @@
       <h2>Less admin, more presence</h2>
       <p class="sub">Raushco Spend is included with every Raushco business account<sup class="fn"><a href="#fn-sm-notabank" class="fn-link" aria-label="Footnote"></a></sup>, with more tools on the way.</p>
       <div class="bb-hero-cta">
-        <form class="bb-email-pill" onsubmit="return false;">
+        <form class="bb-email-pill" onsubmit="location.href='../contact/index.html';return false;">
           <label for="smCtaEmail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Email address</label>
           <input id="smCtaEmail" type="email" placeholder="Enter your email" required>
-          <button type="submit" class="btn btn-primary">Open account</button>
+          <button type="submit" class="btn btn-primary">Get early access</button>
         </form>
         <a class="bb-cta-secondary" href="../index.html#contact">Contact sales</a>
       </div>

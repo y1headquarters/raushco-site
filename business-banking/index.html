@@ -736,6 +736,7 @@
   .qr-modal-code { display: inline-block; background: #f6f7f9; border-radius: 16px; padding: 14px; line-height: 0; }
   .qr-modal-code img { display: block; width: 176px; height: 176px; }
 </style>
+<style id="soon-pill-css">.soon-pill{display:inline-flex;align-items:center;gap:6px;margin:0 0 18px;padding:5px 12px 5px 10px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:13px;font-weight:600;line-height:1.2;letter-spacing:.01em;box-shadow:0 0 0 1px rgba(75,75,200,.18) inset}.soon-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#5B5BD6}</style>
 </head>
 <body>
 
@@ -793,15 +794,15 @@
           <div class="mega-menu">
             <div class="mega-grid">
               <div class="mega-feature">
-                <h4>Business Banking</h4>
-                <p>Manage your business finances at every stage of growth.</p>
+                <h4>Business Banking<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Coming soon</span></h4>
+                <p>Launching soon — manage your business finances at every stage of growth.</p>
                 <div class="mega-feature-item"><h5>Books</h5><p>AI-powered accounting software</p></div>
                 <div class="mega-feature-item"><h5>Payroll</h5><p>Pay your team, file taxes</p></div>
-                <a class="mega-cta" href="https://app.raushco.com/auth/initiate-otp">Try the demo <span class="arrow">&#8599;</span></a>
+                <a class="mega-cta" href="../contact/index.html">Get early access <span class="arrow">&rarr;</span></a>
               </div>
               <div class="mega-col">
                 <h4>Banking &amp; More</h4>
-                <p>Apply for business accounts, earn yield, and access capital.</p>
+                <p>Business accounts, yield, and capital — coming soon.</p>
                 <span class="mega-label">Products</span>
                 <a href="../business-banking/index.html">Checking &amp; Savings</a>
                 <a href="../working-capital-loans/index.html">Working Capital Loans</a>
@@ -920,10 +921,10 @@
                 <a href="#">Switch to Raushco</a>
               </div>
             </div>
-            <a class="mega-foot" href="../contact/index.html"><span><h4>Contact us <span class="arrow">&rarr;</span></h4></span></a>
+            <a class="mega-foot" href="/contact/"><span><h4>Contact us <span class="arrow">&rarr;</span></h4></span></a>
           </div>
         </div>
-        <a href="../pricing/index.html">Pricing</a>
+        <a href="../pricing/index.html" data-hidden-nav="pricing" style="display:none!important">Pricing</a>
       </div>
       <div class="nav-cta">
         <a class="btn btn-ghost" href="https://dev.raushco.com/login">Log in</a>
@@ -949,7 +950,7 @@
       <a href="../loan-against-fd/index.html">Loan Against FD</a>
       <a href="../gold-loan/index.html">Gold Loan</a>
       <a href="../personal-banking/index.html">Personal Banking</a>
-      <span class="mega-label" style="margin:12px 0 8px;">Business</span>
+      <span class="mega-label" style="margin:12px 0 8px;">Business<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Coming soon</span></span>
       <a href="../business-banking/index.html">Checking &amp; Savings</a>
       <a href="../working-capital-loans/index.html">Working Capital Loans</a>
       <a href="../venture-debt/index.html">Venture Debt</a>
@@ -976,7 +977,7 @@
       <a href="../jobs/index.html">Careers</a>
       <a href="../partnerships/index.html">Partnerships</a>
       <a href="../contact/index.html">Contact us</a>
-      <a href="../pricing/index.html">Pricing</a>
+      <a href="../pricing/index.html" data-hidden-nav="pricing" style="display:none!important">Pricing</a>
       <a class="btn btn-ghost" href="https://dev.raushco.com/login">Log in</a>
       <a class="btn btn-primary" href="https://dev.raushco.com/create-account">Open account</a>
     </div>
@@ -987,19 +988,20 @@
   
   <section class="bb-hero" id="top">
     <div class="bb-hero-inner">
+      <span class="soon-pill">Coming soon</span>
       <h1>Business banking for building great things</h1>
-      <p class="bb-hero-sub">Go beyond traditional banking with free checking and savings accounts, virtual cards, and more<sup class="fn"><a href="#fn-bb-free" class="fn-link" aria-label="Footnote"></a></sup>.</p>
+      <p class="bb-hero-sub">Go beyond traditional banking with free checking and savings accounts, virtual cards, and more<sup class="fn"><a href="#fn-bb-free" class="fn-link" aria-label="Footnote"></a></sup>. Launching soon.</p>
       <div class="bb-hero-cta">
-        <form class="bb-email-pill" onsubmit="return false;">
+        <form class="bb-email-pill" onsubmit="location.href='../contact/index.html';return false;">
           <label for="bbEmail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Email address</label>
           <input id="bbEmail" type="email" placeholder="Enter your email" required>
-          <button type="submit" class="btn btn-primary">Open account</button>
+          <button type="submit" class="btn btn-primary">Get early access</button>
         </form>
         <a class="bb-cta-secondary" href="#contact-sales">Contact sales</a>
       </div>
     </div>
     <div class="bb-hero-visual" aria-hidden="true">
-      <div class="bb-hv-layer bb-hv-mask"><img src="../assets/images/raushco-dashboard.png" alt="Raushco business accounts dashboard" loading="eager"></div>
+      <div class="bb-hv-layer bb-hv-mask"><img src="../assets/images/ui/biz-dash-h.jpg" alt="Raushco business accounts dashboard" loading="eager"></div>
     </div>
     <div class="hero-note-track">
       <div class="hero-note-wrap"><span class="hero-note">Raushco is a fintech platform, not a bank. Deposit and card products are provided through our partner banks and NBFCs.</span></div>
@@ -1010,7 +1012,7 @@
   <section class="bb-listing" data-theme="neutral">
     <div class="wrap bb-listing-head reveal">
       <h2>Everything you need for smooth banking</h2>
-      <a class="bb-cta-pill" href="https://app.raushco.com/auth/initiate-otp">Explore demo <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="bb-cta-pill" href="mailto:contact@raushco.com">Contact us <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="wrap">
       <div class="bb-listing-grid reveal">
@@ -1057,15 +1059,15 @@
           <h3>Bank at your speed</h3>
           <hr class="bb-split-divider">
           <ul>
-            <li><svg width="12" height="14" viewBox="0 0 12 14" fill="none"><path d="M2 7l3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Open an account in minutes, fully online</li>
+            <li><svg width="12" height="14" viewBox="0 0 12 14" fill="none"><path d="M2 7l3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Open an account fully online when we launch</li>
             <li><svg width="12" height="14" viewBox="0 0 12 14" fill="none"><path d="M2 7l3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Invite your whole team with custom permissions</li>
             <li><svg width="12" height="14" viewBox="0 0 12 14" fill="none"><path d="M2 7l3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Approve payments from your phone</li>
             <li><svg width="12" height="14" viewBox="0 0 12 14" fill="none"><path d="M2 7l3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Reconcile books automatically</li>
             <li><svg width="12" height="14" viewBox="0 0 12 14" fill="none"><path d="M2 7l3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Get support from people who get startups</li>
           </ul>
-          <a class="bb-cta-pill" href="https://app.raushco.com/auth/initiate-otp">Apply now</a>
+          <a class="bb-cta-pill" href="../contact/index.html">Get early access</a>
         </div>
-        <div class="bb-split-media"><img src="../assets/images/car-zomato-insights.png" alt="Raushco business dashboard"></div>
+        <div class="bb-split-media"><img src="../assets/images/ui/biz-dash-p.jpg" alt="Raushco business dashboard"></div>
       </div>
     </div>
   </section>
@@ -1083,7 +1085,7 @@
             <li><svg width="12" height="14" viewBox="0 0 12 14" fill="none"><path d="M2 7l3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Get alerted before anything looks off</li>
           </ul>
         </div>
-        <div class="bb-split-media"><img src="../assets/images/acc-accounts-sidebar.png" alt="Raushco automation rules panel"></div>
+        <div class="bb-split-media"><img src="../assets/images/ui/biz-accounting-p.jpg" alt="Raushco automation rules panel"></div>
       </div>
     </div>
   </section>
@@ -1099,7 +1101,7 @@
             <li><svg width="12" height="14" viewBox="0 0 12 14" fill="none"><path d="M2 7l3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Require receipts above a threshold</li>
           </ul>
         </div>
-        <div class="bb-split-media"><img src="../assets/images/car-netflix-limit.png" alt="Raushco card spend limit"></div>
+        <div class="bb-split-media"><img src="../assets/images/ui/biz-cards-p.jpg" alt="Raushco card spend limit"></div>
       </div>
     </div>
   </section>
@@ -1112,7 +1114,7 @@
           <p class="single">Deposits are insured up to the standard DICGC limit across our partner banks, with sweep networks that extend coverage further as your balance grows.</p>
           <a class="bb-cta-pill" href="#contact-sales">Learn more</a>
         </div>
-        <div class="bb-split-media"><img src="../assets/images/raushco-dashboard.png" alt="Raushco deposit protection"></div>
+        <div class="bb-split-media"><img src="../assets/images/ui/protect-p.jpg" alt="Raushco deposit protection"></div>
       </div>
     </div>
   </section>
@@ -1126,15 +1128,15 @@
       <div class="car-viewport">
         <div class="car-track" id="carTrack">
           <div class="car-slide">
-            <img src="../assets/images/car-netflix-limit.png" alt="Raushco virtual card — Netflix spending limit" loading="lazy">
+            <img src="../assets/images/ui/biz-cards-w.jpg" alt="Raushco virtual card — Netflix spending limit" loading="lazy">
             <div class="car-cap-mobile"><h4>Ask questions and take action</h4><p>Every answer comes from your own account data — every action still needs your approval.</p></div>
           </div>
           <div class="car-slide">
-            <img src="../assets/images/car-zomato-insights.png" alt="Raushco spending insights — Zomato" loading="lazy">
+            <img src="../assets/images/ui/biz-dash-w.jpg" alt="Raushco spending insights — Zomato" loading="lazy">
             <div class="car-cap-mobile"><h4>See where your money actually goes</h4><p>Spending and cash flow tracked automatically, without leaving your passbook.</p></div>
           </div>
           <div class="car-slide">
-            <img src="../assets/images/acc-savings-dashboard.png" alt="Raushco goal tracking" loading="lazy">
+            <img src="../assets/images/ui/biz-accounting-w.jpg" alt="Raushco goal tracking" loading="lazy">
             <div class="car-cap-mobile"><h4>Goals that stay in sync</h4><p>Every linked deposit and holding updates the goal it funds, in real time.</p></div>
           </div>
         </div>
@@ -1160,25 +1162,25 @@
       <h2 class="bb-wayfind-head reveal">Access an entire financial platform powered by your Raushco account</h2>
       <div class="bb-wayfind-grid reveal">
         <div class="bb-wayfind-card">
-          <div class="bb-wf-img"><img src="../assets/images/car-netflix-limit.png" alt="Raushco corporate card"></div>
+          <div class="bb-wf-img"><img src="../assets/images/ui/biz-cards-w.jpg" alt="Raushco corporate card"></div>
           <div class="bb-wayfind-card-body">
-            <div><h3>Corporate card</h3><p>Virtual and physical cards with per-team spend limits.</p></div>
+            <div><h3>Corporate card<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Coming soon</span></h3><p>Virtual and physical cards with per-team spend limits.</p></div>
             <a class="bb-wf-link" href="#" aria-label="Corporate card"></a>
             <span class="bb-wf-arrow"><svg width="14" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </div>
         <div class="bb-wayfind-card">
-          <div class="bb-wf-img"><img src="../assets/images/car-zomato-insights.png" alt="Raushco treasury"></div>
+          <div class="bb-wf-img"><img src="../assets/images/ui/biz-treasury-w.jpg" alt="Raushco treasury"></div>
           <div class="bb-wayfind-card-body">
-            <div><h3>Treasury</h3><p>Put idle cash to work without leaving your account.</p></div>
+            <div><h3>Treasury<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Coming soon</span></h3><p>Put idle cash to work without leaving your account.</p></div>
             <a class="bb-wf-link" href="#" aria-label="Treasury"></a>
             <span class="bb-wf-arrow"><svg width="14" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </div>
         <div class="bb-wayfind-card">
-          <div class="bb-wf-img"><img src="../assets/images/raushco-dashboard-overlay.png" alt="Raushco business fixed deposits"></div>
+          <div class="bb-wf-img"><img src="../assets/images/ui/biz-treasury-w.jpg" alt="Raushco business fixed deposits"></div>
           <div class="bb-wayfind-card-body">
-            <div><h3>Business fixed deposits</h3><p>Lock in a rate on surplus cash, redeem early if you need to.</p></div>
+            <div><h3>Business fixed deposits<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Coming soon</span></h3><p>Lock in a rate on surplus cash, redeem early if you need to.</p></div>
             <a class="bb-wf-link" href="#" aria-label="Business fixed deposits"></a>
             <span class="bb-wf-arrow"><svg width="14" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
@@ -1190,23 +1192,23 @@
     <div class="wrap">
       <div class="bb-wayfind-grid reveal">
         <div class="bb-wayfind-card">
-          <div class="bb-wf-img"><img src="../assets/images/acc-tax-transfer.png" alt="Raushco bill pay"></div>
+          <div class="bb-wf-img"><img src="../assets/images/ui/biz-pay-w.jpg" alt="Raushco bill pay"></div>
           <div class="bb-wayfind-card-body">
-            <div><h3>Bill pay</h3><p>Schedule and track every vendor payment in one place.</p></div>
+            <div><h3>Bill pay<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Coming soon</span></h3><p>Schedule and track every vendor payment in one place.</p></div>
             <a class="bb-wf-link" href="#" aria-label="Bill pay"></a>
             <span class="bb-wf-arrow"><svg width="14" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </div>
         <div class="bb-wayfind-card">
-          <div class="bb-wf-img"><img src="../assets/images/acc-tax-transfer.png" alt="Raushco invoicing"></div>
+          <div class="bb-wf-img"><img src="../assets/images/ui/biz-invoice-w.jpg" alt="Raushco invoicing"></div>
           <div class="bb-wayfind-card-body">
-            <div><h3>Invoicing</h3><p>Send invoices and get paid straight into your account.</p></div>
+            <div><h3>Invoicing<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Coming soon</span></h3><p>Send invoices and get paid straight into your account.</p></div>
             <a class="bb-wf-link" href="#" aria-label="Invoicing"></a>
             <span class="bb-wf-arrow"><svg width="14" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </div>
         <div class="bb-wayfind-card">
-          <div class="bb-wf-img"><img src="../assets/images/acc-accounts-sidebar.png" alt="Raushco startup perks"></div>
+          <div class="bb-wf-img"><img src="../assets/images/ui/biz-dash-w.jpg" alt="Raushco startup perks"></div>
           <div class="bb-wayfind-card-body">
             <div><h3>Startup perks</h3><p>Discounts from partners our customers actually use.</p></div>
             <a class="bb-wf-link" href="#" aria-label="Startup perks"></a>
@@ -1310,9 +1312,9 @@
   
   <section class="bb-cta-band" data-theme="purple">
     <div class="wrap bb-cta-band-inner reveal">
-      <h2>Open your account in 10 minutes or less</h2>
+      <h2>Business banking is coming soon</h2>
       <p class="sub">Build at your best with business banking that transforms how you operate.</p>
-      <a class="btn btn-primary btn-lg" href="https://app.raushco.com/auth/initiate-otp">Open account</a>
+      <a class="btn btn-primary btn-lg" href="../contact/index.html">Get early access</a>
     </div>
   </section>
 
