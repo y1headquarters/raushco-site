@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Template | Raushco</title>
+<meta name="description" content="Build a clean, itemized invoice in a few steps and download it as a PDF. Free, no sign-up, nothing leaves your browser.">
+<link rel="icon" href="data:,">
+<style>
+
+  @font-face {
+    font-family: 'Inter';
+    src: url('/assets/fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+    font-weight: 300 800; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Geist Mono';
+    src: url('/assets/fonts/GeistMono-VariableFont_wght.ttf') format('truetype');
+    font-weight: 400 600; font-style: normal; font-display: swap;
+  }
+
+
+  :root {
+    --pb-purple-200: #c1c9fa;
+    --pb-purple-300: #a7b6f8;
+    --pb-purple-400: #9cb4e8;
+    --pb-purple-600: #5266eb;
+    --pb-purple-700: #4354c8;
+    --pb-purple-800: #3442a6;
+
+    --pb-neutral-1000: #10101a;
+    --pb-neutral-950: #171721;
+
+    --pb-beige-50:  #fcfcfa;
+    --pb-beige-100: #f6f5f2;
+    --pb-beige-150: #efeee9;
+    --pb-beige-200: #e0ded7;
+    --pb-beige-300: #c8c4b8;
+    --pb-beige-500: #767165;
+    --pb-beige-700: #3a3831;
+    --pb-beige-900: #201f1c;
+
+
+    --pb-base-100: var(--pb-beige-100);
+    --pb-base-150: var(--pb-beige-150);
+    --pb-base-200: var(--pb-beige-200);
+    --pb-base-400: var(--pb-beige-300);
+    --pb-base-500: #70707D;
+    --pb-base-600: #70707D;
+    --pb-base-700: #363644;
+    --pb-base-900: #1E1E2A;
+
+    --pb-green-600: #188554;
+
+
+    --pb-dp-bg: #181623;
+    --pb-dp-bg-2: #1e1b2c;
+    --pb-dp-border: rgba(255,255,255,.1);
+    --pb-dp-text: rgba(255,255,255,.92);
+    --pb-dp-muted: rgba(255,255,255,.5);
+
+    --pb-border: rgba(112,115,147,.1);
+    --pb-border-input: rgba(112,115,147,.16);
+    --pb-border-focus: #707393;
+
+    --pb-radius-s: 4px;
+    --pb-radius-m: 8px;
+    --pb-radius-l: 12px;
+    --pb-radius-xl: 20px;
+    --pb-radius-full: 9999px;
+
+    --pb-card-shadow: 0 0 2px rgba(175,178,206,.56), 0 1px 4px rgba(4,4,52,.1);
+
+    --pb-ease-appear: cubic-bezier(0,0,.2,1);
+    --pb-ease-transform: cubic-bezier(.2,.4,.2,1);
+    --pb-ease-snap: cubic-bezier(.16,0,.13,1);
+    --pb-ease-pop: cubic-bezier(.2,1,.4,1);
+
+    --pb-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --pb-serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+    --pb-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+
+    --pb-size-hero: clamp(2.5rem, .4rem + 6.2vw, 7rem);
+    --pb-size-module: clamp(1.875rem, 1.1rem + 3vw, 4.5rem);
+    --pb-size-sub: clamp(1.25rem, 1.05rem + .5vw, 1.5rem);
+    --pb-size-lede: clamp(1.125rem, 1rem + .4vw, 1.375rem);
+
+    --bb-lavender-bg: #f5f4fd;
+    --bb-ink-900: #28253b;
+    --bb-ink-600: #554e7b;
+    --bb-muted-border: rgba(112,115,147,.22);
+    --bb-muted-surface: rgba(112,115,147,.1);
+    --bb-size-hero: clamp(2.25rem, .8rem + 3.2vw, 4rem);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #f5f4fd;
+    color: var(--pb-base-700);
+    font-family: var(--pb-font);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+  @media (max-width: 640px) { .wrap { padding: 0 20px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; } }
+
+  .eyebrow {
+    font-family: var(--pb-mono); font-size: 12px; letter-spacing: .14em;
+    text-transform: uppercase; font-weight: 500; color: var(--pb-purple-600);
+  }
+  h1, h2, h3, h4 { font-family: var(--pb-font); margin: 0; text-wrap: balance; color: var(--pb-base-900); }
+  h1 { font-size: var(--pb-size-hero); font-weight: 480; line-height: 1.04; letter-spacing: -0.02em; }
+  h2 { font-weight: 480; line-height: 1.12; letter-spacing: -0.01em; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); }
+  h3 { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem); font-weight: 560; line-height: 1.2; }
+  h4 { font-size: 17px; font-weight: 600; line-height: 1.3; }
+  p { margin: 0; }
+  .lede { font-size: var(--pb-size-lede); line-height: 1.45; color: var(--pb-base-600); font-weight: 400; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--pb-font); font-weight: 600; font-size: 15px;
+    padding: 8px 32px; min-height: 40px; border-radius: var(--pb-radius-full);
+    border: 1px solid transparent; cursor: pointer; text-decoration: none;
+    transition: background .2s var(--pb-ease-transform), border-color .2s var(--pb-ease-transform), color .2s var(--pb-ease-transform);
+  }
+  .btn-primary { background: var(--pb-purple-600); color: #fff; }
+  .btn-primary:hover { background: var(--pb-purple-700); }
+  .btn-primary:disabled { background: var(--pb-purple-300); cursor: not-allowed; }
+  .btn-ghost { border-color: transparent; color: #363644; background: rgba(112,115,147,.1); font-size: 14px; padding: 8px 24px; }
+  .btn-ghost:hover { background: rgba(112,115,147,.18); }
+  .btn-lg { padding: 11px 36px; font-size: 16px; min-height: 48px; }
+  .btn-line { background: transparent; color: var(--pb-base-900); padding: 8px 15px; border-radius: 999px; border: 1px solid var(--pb-border-input); font-size: 14.5px; font-weight: 500; display: inline-flex; align-items: center; transition: border-color .16s var(--pb-ease-snap); }
+  .btn-line:hover { border-color: var(--pb-base-900); }
+
+  .input {
+    font-family: var(--pb-font); font-size: 15px; line-height: 24px;
+    height: 40px; padding: 0 11px; border-radius: var(--pb-radius-m);
+    border: 1px solid var(--pb-border-input); background: #FBFCFD; color: var(--pb-base-700);
+    outline: none; transition: border-color .15s, box-shadow .15s;
+  }
+  textarea.input { height: auto; padding: 8px 11px; }
+  .input:focus { border-color: var(--pb-border-focus); box-shadow: inset 0 0 0 1px var(--pb-border-focus); }
+  .input::placeholder { color: var(--pb-base-500); }
+
+
+  .nav { position: sticky; top: 0; z-index: 60; background: transparent; backdrop-filter: none; border-bottom: 1px solid transparent; transition: border-color .3s var(--pb-ease-snap), background .4s var(--pb-ease-snap), color .4s var(--pb-ease-snap), backdrop-filter .4s var(--pb-ease-snap); }
+  .nav.scrolled { border-color: var(--pb-border); background: rgba(255,255,255,.85); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); }
+  .nav-inner { position: relative; display: flex; align-items: center; justify-content: space-between; height: 72px; width: 100%; padding: 0 36px; }
+  @media (max-width: 640px) { .nav-inner { padding: 0 20px; } }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: var(--pb-base-900); }
+  .brand .mk { width: 26px; height: 26px; flex: 0 0 26px; }
+  .nav-links { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; display: flex; align-items: center; gap: 2px; }
+  .nav-links a { height: 38px; font-size: 14.5px; color: var(--pb-base-700); font-weight: 500; padding: 0 15px; border-radius: 999px; transition: color .15s var(--pb-ease-snap), background .15s var(--pb-ease-snap); display: inline-flex; align-items: center; gap: 5px; }
+  .nav-links > a:hover, .nav-links > .nav-item > a:hover { color: var(--pb-base-900); background: var(--pb-base-100); }
+  .caret { font-size: 9px; color: var(--pb-base-500); display: inline-flex; }
+  .caret svg { transition: transform .2s var(--pb-ease-snap); display: block; }
+
+  .nav-item { position: relative; }
+  .nav-item.open .nav-drop-trigger { background: rgba(120,126,150,.3); }
+  .nav-item.open .caret svg { transform: rotate(180deg); }
+  .mega-menu { position: fixed; left: 0; right: 0; top: 72px; background: #fff; border: 1px solid var(--pb-border); border-radius: 0 0 16px 16px; overflow: hidden; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s var(--pb-ease-snap), transform .2s var(--pb-ease-snap), visibility 0s .2s; z-index: 55; text-align: left; }
+  .nav-item.open .mega-menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .nav:has(.nav-item.open) { background: #fff !important; border-color: transparent; }
+  .nav.menu-open { background: rgba(255,255,255,.97) !important; border-color: transparent; }
+  .mega-grid { display: grid; grid-template-columns: 1.25fr repeat(4, 1fr); column-gap: 40px; max-width: 1240px; margin: 0 auto; padding: 40px 36px; }
+  .mega-grid-3 { grid-template-columns: repeat(3, 1fr); row-gap: 32px; }
+  .mega-grid-4 { grid-template-columns: repeat(4, 1fr); row-gap: 32px; }
+  .mega-col-more { grid-column: 3; grid-row: 1 / span 3; }
+  .mega-feature, .mega-col { border-right: 1px solid var(--pb-border); }
+  .mega-grid > :last-child { border-right: none; }
+  .mega-feature h4, .mega-col h4 { color: var(--pb-base-900); font-weight: 600; letter-spacing: -.015em; margin: 0 0 8px; }
+  .mega-feature h4 { font-size: 21px; }
+  .mega-feature-item { border-top: 1px solid var(--pb-border); padding: 14px 0; }
+  .mega-feature-item h5 { color: var(--pb-base-900); font-size: 16px; font-weight: 600; margin: 0 0 3px; letter-spacing: -.01em; }
+  .mega-feature-item p { font-size: 13px; color: var(--pb-base-700); margin: 0; line-height: 1.4; }
+  .mega-feature .mega-cta { margin-top: 20px; }
+  .mega-col h4 { font-size: 15.5px; }
+  .mega-feature p, .mega-col p { font-size: 13.5px; color: var(--pb-base-700); line-height: 1.5; margin: 0; }
+  .mega-feature p { margin-bottom: 20px; }
+  .mega-cta { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--pb-base-900); background: rgba(0,0,0,.05); padding: 9px 16px; border-radius: 999px; transition: background .15s var(--pb-ease-snap); }
+  .mega-cta:hover { background: rgba(0,0,0,.09); }
+  .mega-label { display: block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--pb-base-500); margin: 18px 0 12px; }
+  .mega-col { padding-right: 24px; }
+  .mega-menu a.mega-col { display: block; height: auto; padding: 0 24px 0 0; gap: 0; border-radius: 0; }
+  .mega-menu a.mega-col:hover { background: rgba(0,0,0,.025); }
+  .mega-menu a.mega-head-link { display: block; height: auto; padding: 0; gap: 0; border-radius: 0; }
+  .mega-menu a.mega-head-link::after { content: none; }
+  .mega-menu a.mega-foot { display: block; height: auto; padding: 24px 36px; gap: 0; border-radius: 0; }
+  .mega-col a { display: flex; align-items: center; gap: 6px; font-size: 14.5px; color: var(--pb-base-700); padding: 6px 0; transition: color .15s var(--pb-ease-snap); }
+  .mega-col a:hover { color: var(--pb-base-900); }
+  .mega-col a::after { content: '\2192'; opacity: 0; transform: translateX(-4px); transition: opacity .15s var(--pb-ease-snap), transform .15s var(--pb-ease-snap); }
+  .mega-col a:hover::after { opacity: 1; transform: none; }
+  .mega-foot { display: block; border-top: 1px solid var(--pb-border); padding: 24px 36px; background: rgba(0,0,0,.015); transition: background .15s var(--pb-ease-snap); }
+  .mega-foot:hover { background: rgba(0,0,0,.035); }
+  .mega-foot h4 { display: inline-flex; align-items: center; gap: 8px; color: var(--pb-base-900); font-size: 19px; font-weight: 600; letter-spacing: -.015em; margin: 0 0 1px; }
+  .mega-foot h4 .arrow { width: 20px; height: 20px; border-radius: 50%; background: rgba(0,0,0,.06); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; transition: background .15s var(--pb-ease-snap), transform .15s var(--pb-ease-snap); }
+  .mega-foot:hover h4 .arrow { background: rgba(0,0,0,.1); transform: translateX(2px); }
+  .mega-foot p { font-size: 13.5px; color: var(--pb-base-700); margin: 0; }
+  @media (max-width: 980px) { .mega-menu { display: none; } }
+
+  .nav-cta { display: flex; align-items: center; gap: 10px; }
+  .nav .btn-primary, .nav .btn-ghost, .nav .btn-line { height: 38px; }
+  .nav-burger { display: none; width: 34px; height: 34px; border: none; background: transparent; color: var(--pb-base-900); cursor: pointer; align-items: center; justify-content: center; font-size: 18px; }
+  @media (max-width: 980px) { .nav-links, .nav-cta { display: none; } .nav-burger { display: flex; } }
+  .nav-menu { display: none; flex-direction: column; gap: 2px; padding: 8px 20px 20px; border-top: 1px solid var(--pb-border); background: rgba(255,255,255,.97); backdrop-filter: blur(16px); }
+  .nav.menu-open .nav-menu { display: flex; }
+  .nav-menu a { padding: 12px 4px; font-size: 15px; font-weight: 500; color: inherit; border-bottom: 1px solid var(--pb-border); }
+  .nav-menu .btn { margin-top: 10px; justify-content: center; }
+
+  section { padding: clamp(64px, 5vw + 40px, 128px) 0; }
+
+
+  /* Full-bleed app-style layout: a sticky sub-navbar (breadcrumb left,
+     step progress right) sits flush under the main nav, and the tool
+     card below it spans edge-to-edge with no corner radius, filling the
+     rest of the viewport on load. */
+  .fc-subnav { position: sticky; top: 72px; z-index: 55; background: #fbfcfd; border-bottom: 1px solid var(--pb-border); }
+  .fc-subnav-inner { width: 100%; padding: 0 36px; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .fc-breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--pb-base-500); }
+  .fc-breadcrumb-home svg { width: 15px; height: 15px; display: block; }
+  .fc-breadcrumb a { color: var(--pb-base-500); text-decoration: none; }
+  .fc-breadcrumb a:hover { color: var(--pb-base-900); text-decoration: underline; }
+  .fc-breadcrumb span[aria-current] { color: var(--pb-base-700); }
+  .fc-subnav .sw-indicator { margin-bottom: 0; }
+  .fc-subnav-right { display: flex; align-items: center; gap: 24px; }
+  .fc-preview-cta { display: none; font-size: 13px; font-weight: 600; color: var(--pb-purple-700); text-decoration: none; padding: 7px 16px; border-radius: 999px; background: rgba(82,102,235,.1); white-space: nowrap; }
+  .fc-preview-cta:hover { background: rgba(82,102,235,.18); }
+  @media (max-width: 860px) { .fc-preview-cta { display: inline-block; } }
+  @media (max-width: 760px) { .fc-subnav-inner { padding: 0 20px; } .fc-breadcrumb span:not([aria-current]) ~ a, .fc-breadcrumb a:first-child { display: none; } }
+
+  .fc-tool-section { background: #fbfcfd; padding: 0; }
+  .fc-tool-card { width: 100%; margin: 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: stretch; background: #fff; border: none; border-top: 1px solid var(--pb-border); border-radius: 0; overflow: hidden; min-height: calc(100vh - 72px - 56px); }
+  @media (max-width: 860px) { .fc-tool-card { grid-template-columns: minmax(0, 1fr); min-height: 0; } }
+  .fc-tool-col { padding: 36px 40px; min-width: 0; scroll-margin-top: 128px; }
+  #igPreviewCol { position: relative; background-image: linear-gradient(rgba(255,255,255,.72), rgba(255,255,255,.72)), url('/assets/images/tools/visax-jcwlmfmAsTY-unsplash.jpg'); background-size: cover; background-position: center; }
+  .fc-tool-col.l { border-right: 1px solid var(--pb-border); }
+  .fc-tool-col .sw-panel h4 { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem); font-weight: 600; letter-spacing: -.01em; }
+  @media (max-width: 860px) { .fc-tool-col.l { border-right: none; border-bottom: 1px solid var(--pb-border); } }
+  .fc-field label { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; letter-spacing: .1px; color: #535461; margin-bottom: 8px; }
+  .fc-field label .fc-unit { font-size: 12px; color: var(--pb-base-500); }
+  .fc-field input, .fc-field select, .fc-field textarea { width: 100%; box-sizing: border-box; padding: 0 11px; border: 1px solid var(--pb-border-input); border-radius: var(--pb-radius-m); font-family: inherit; font-size: 15px; color: #363644; background: #FBFCFD; }
+  .fc-field input, .fc-field select { height: 40px; }
+  .fc-field textarea { min-height: 64px; padding: 8px 11px; resize: vertical; line-height: 1.4; }
+  .fc-field input:focus, .fc-field select:focus, .fc-field textarea:focus { outline: none; border-color: var(--pb-border-focus); box-shadow: inset 0 0 0 1px var(--pb-border-focus); }
+  .fc-field-note { font-size: 12.5px; color: var(--pb-base-500); margin-top: 10px; line-height: 1.4; }
+  .ig-logo-upload { display: flex; align-items: center; gap: 12px; }
+  .ig-logo-preview { width: 44px; height: 44px; flex: 0 0 44px; border: 1px solid var(--pb-border); border-radius: var(--pb-radius-m); display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--pb-base-100); }
+  .ig-logo-preview img { width: 100%; height: 100%; object-fit: contain; }
+  .ig-logo-placeholder { font-size: 18px; font-weight: 700; color: var(--pb-base-400, #b7b5c9); }
+  .ig-logo-btn { padding: 9px 16px; font-size: 13px; cursor: pointer; }
+  .ig-logo-remove { background: none; border: none; color: var(--pb-base-500); font-size: 13px; text-decoration: underline; cursor: pointer; padding: 0; }
+  .ig-logo-remove:hover { color: #b3261e; }
+  .fc-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .fc-tool-col > .fc-field + .fc-field, .fc-tool-col > .fc-field + .fc-row2, .fc-tool-col > .fc-row2 + .fc-field, .fc-tool-col > .fc-row2 + .fc-row2 { margin-top: 24px; }
+  .fc-tool-col .btn { width: 100%; margin-top: 24px; }
+  .fc-result-head { font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--pb-base-500); margin-bottom: 14px; }
+
+
+  .ig-errors { background: rgba(179,38,30,.07); border: 1px solid rgba(179,38,30,.25); border-radius: var(--pb-radius-m); padding: 12px 16px; margin-top: 20px; font-size: 13px; color: #8a2016; display: none; }
+  .ig-errors.show { display: block; }
+  .ig-errors ul { margin: 4px 0 0; padding-left: 18px; }
+  .ig-errors li { margin-bottom: 2px; }
+
+  .ig-preview-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--pb-purple-700); background: rgba(82,102,235,.1); padding: 5px 12px; border-radius: 999px; margin-bottom: 18px; }
+
+  /* .ig-invoice: styled as a proper A4-proportioned invoice sheet — generous
+     page-like margins, a top accent bar, and the generic header/meta ->
+     from-to -> itemized table -> highlighted total -> notes -> footer
+     anatomy used by virtually every invoicing tool, not any one product's
+     specific design. */
+  .ig-invoice { position: relative; display: flex; flex-direction: column; max-width: 480px; aspect-ratio: 210 / 297; margin: 0 auto; background: #fff; border: 1px solid var(--pb-border); border-radius: 0; padding: 40px 36px 28px; box-shadow: 0 10px 34px rgba(32,31,28,.09), 0 1px 3px rgba(32,31,28,.06); font-size: 12px; }
+  .ig-invoice-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
+  .ig-invoice-top h4 { font-size: 21px; font-weight: 500; letter-spacing: -.01em; color: var(--pb-base-900); }
+  .ig-invoice-logo { height: 30px; width: auto; max-width: 110px; display: flex; align-items: center; justify-content: flex-end; flex: 0 0 auto; }
+  .ig-invoice-logo img { height: 100%; width: auto; max-width: 110px; object-fit: contain; display: block; }
+  .ig-invoice-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--pb-border); margin-bottom: 18px; }
+  .ig-invoice-cols3 { grid-template-columns: 1fr 1fr 1.3fr; }
+  .ig-invoice-cols .lab { font-size: 9.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--pb-base-500); margin-bottom: 6px; display: block; }
+  .ig-invoice-cols .val { font-size: 11.5px; color: var(--pb-base-900); line-height: 1.55; overflow-wrap: anywhere; }
+  .ig-detail-row { display: flex; justify-content: space-between; gap: 6px; font-size: 10.5px; margin-top: 2px; }
+  .ig-detail-row .dl { color: var(--pb-base-500); flex: 0 0 auto; white-space: nowrap; }
+  .ig-detail-row .dv { color: var(--pb-base-900); font-weight: 500; text-align: right; flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ig-table { width: 100%; border-collapse: collapse; margin-top: 2px; table-layout: fixed; }
+  .ig-table th { text-align: left; font-size: 9px; letter-spacing: .05em; text-transform: uppercase; color: var(--pb-base-500); font-weight: 600; padding: 0 6px 7px 0; border-bottom: 1px solid var(--pb-border); }
+  .ig-table th.num, .ig-table td.num { text-align: right; }
+  .ig-table th:nth-child(1) { width: 46%; }
+  .ig-table th:nth-child(2) { width: 16%; }
+  .ig-table th:nth-child(3) { width: 19%; }
+  .ig-table th:nth-child(4) { width: 19%; }
+  .ig-table td { padding: 9px 6px 9px 0; font-size: 11px; color: var(--pb-base-900); border-bottom: 1px solid var(--pb-border); vertical-align: top; overflow-wrap: anywhere; }
+  .ig-total-row { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; font-size: 16px; font-weight: 700; color: var(--pb-base-900); margin-bottom: 20px; }
+  .ig-total-row .num { color: var(--pb-purple-700); overflow-wrap: anywhere; text-align: right; max-width: 60%; }
+  .ig-terms-memo { border-top: 1px solid var(--pb-border); border-bottom: none; padding-top: 16px; margin-bottom: 0; }
+  .ig-terms-memo .val { overflow-wrap: anywhere; }
+  .ig-invoice-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--pb-border); text-align: center; font-size: 9.5px; letter-spacing: .03em; color: var(--pb-base-400, #b7b5c9); }
+
+  .ig-running-total { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; padding: 12px 14px; background: var(--pb-base-100); border-radius: var(--pb-radius-m); font-size: 14px; color: var(--pb-base-900); }
+  .ig-running-total strong { font-size: 18px; font-variant-numeric: tabular-nums; }
+
+</style>
+<link rel="stylesheet" href="/assets/css/step-wizard.css">
+<style>
+  .fc-section { padding: clamp(56px, 5vw + 32px, 96px) 0; }
+  .fc-section .wrap { max-width: 900px; }
+  .fc-section h2 { text-align: center; margin-bottom: 40px; }
+  .fc-points { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  @media (max-width: 700px) { .fc-points { grid-template-columns: 1fr; } }
+  .fc-point h3 { font-size: 16px; font-weight: 600; color: var(--bb-ink-900); margin-bottom: 8px; }
+  .fc-point p { font-size: 14.5px; line-height: 1.6; color: var(--pb-base-600); }
+
+  .bb-faq-section { padding: 72px 0; background: var(--bb-lavender-bg); }
+  .bb-faq-wrap { max-width: 752px; margin: 0 auto; }
+  .bb-faq-wrap h2 { text-align: center; margin-bottom: 40px; }
+  .bb-faq-item { border-top: 1px solid #c3c0df; transition: border-color .15s var(--pb-ease-appear); }
+  .bb-faq-item:not(:first-child) { margin-top: 24px; }
+  .bb-faq-item:last-child { border-bottom: 1px solid #c3c0df; padding-bottom: 24px; }
+  .bb-faq-item.open { border-color: #28253b; }
+  .bb-faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 32px; background: none; border: 0; padding: 24px 0 0; cursor: pointer; text-align: left; font-family: var(--pb-font); }
+  .bb-faq-q span.t { font-size: 17px; font-weight: 500; line-height: 1.35; color: #28253b; transition: color .15s var(--pb-ease-appear); }
+  .bb-faq-chevron { width: 18px; height: 18px; flex-shrink: 0; color: #28253b; transition: transform .3s ease-in-out, color .15s var(--pb-ease-appear); }
+  .bb-faq-item.open .bb-faq-chevron { transform: rotate(180deg); }
+  .bb-faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease-out; }
+  .bb-faq-item.open .bb-faq-a { grid-template-rows: 1fr; }
+  .bb-faq-a-inner { overflow: hidden; }
+  .bb-faq-a-inner p { padding-top: 12px; font-size: 15px; font-weight: 400; line-height: 1.55; color: #554e7b; max-width: none; }
+
+  .bb-cta-band { background: #edecfb; padding: 96px 0; }
+  .bb-cta-band-inner { max-width: 752px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .bb-cta-band h2 { font-size: 36px; font-weight: 480; line-height: 1.15; letter-spacing: .005em; color: #28253b; }
+  .bb-cta-band .sub { margin-top: 12px; font-size: 18px; font-weight: 360; line-height: 1.35; color: #554e7b; }
+  .bb-cta-band .btn-primary { margin-top: 32px; }
+
+  footer { padding: 96px 0 0; }
+  footer[data-theme="dark"], section.foot-disclaimers[data-theme="dark"] { background: #171721; color: #fff; }
+  footer[data-theme="dark"] .brand { color: #fff; }
+  .foot-brand { margin-bottom: 56px; }
+  .foot-brand .brand { margin-bottom: 12px; }
+  .foot-brand .brand .mk { filter: brightness(0) invert(1); }
+  .foot-tag { font-size: 13.5px; color: rgba(255,255,255,.5); max-width: 28ch; line-height: 1.5; }
+  .foot-grid-m { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 40px; row-gap: 80px; align-items: start; padding-bottom: 56px; }
+  .foot-col { display: grid; row-gap: 8px; align-items: start; }
+  .foot-col h4 { font-size: 16px; line-height: 1.4; font-weight: 400; color: #C3C3CC; text-transform: none; letter-spacing: normal; margin: 0 0 2px; }
+  .foot-col a { font-size: 16px; line-height: 1.25; font-weight: 420; color: #EDEDF3; text-decoration: none; border-radius: 2px; transition: color .3s ease-out; }
+  .foot-col a:hover { color: #C3C3CC; text-decoration: underline; text-decoration-color: #C3C3CC; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .foot-disclaimers .wrap { margin-top: 64px; border-top: 1px solid #C3C3CC; padding: 32px 24px 64px; }
+  .disc-grid-m { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 0; row-gap: 20px; }
+  .disc-grid-m h2 { grid-column: span 4; font-size: 12px; line-height: 1.4; font-weight: 400; color: #EDEDF3; }
+  .disc-content-m { grid-column: span 8; font-size: 12px; line-height: 1.4; color: #EDEDF3; }
+  .disc-content-m > p, .disc-content-m > ol { margin: 0 0 20px; }
+  .disc-content-m ol { list-style: decimal outside; padding-left: 16px; }
+  .disc-content-m li { margin-bottom: 20px; }
+  .disc-copyright { color: #C3C3CC; }
+  @media (max-width: 760px) { .foot-grid-m { grid-template-columns: 1fr 1fr; } .disc-grid-m { grid-template-columns: 1fr; } .disc-grid-m h2, .disc-grid-m .disc-content-m { grid-column: 1 / -1; } }
+
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="https://raushco.com/"><img class="mk" src="/assets/brand/Subtract.png" alt="Raushco"> Raushco</a>
+      <div class="nav-cta">
+        <a class="btn btn-ghost" href="https://dev.raushco.com/login">Log in</a>
+        <a class="btn btn-primary" href="https://dev.raushco.com/create-account">Open account</a>
+      </div>
+    </div>
+  </nav>
+
+<main>
+
+  <div class="fc-subnav" id="top">
+    <div class="fc-subnav-inner">
+      <nav class="fc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/#top" class="fc-breadcrumb-home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg></a>
+        <span>/</span>
+        <a href="/tools">Tools</a>
+        <span>/</span>
+        <span aria-current="page">Invoice Template</span>
+      </nav>
+      <div class="fc-subnav-right">
+        <div class="sw-indicator" id="igIndicator"></div>
+        <a href="#igPreviewCol" class="fc-preview-cta" id="igPreviewJump">Live preview</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="fc-tool-section">
+    <div class="fc-tool-card" id="igTool">
+        <div class="fc-tool-col l">
+
+          <div class="sw-panel active" data-step="0">
+            <div class="sw-step-title">Step 1 of 4</div>
+            <h4 style="margin-bottom:6px;">From &amp; To</h4>
+            <p class="sw-step-sub">Your business details, and who you're billing.</p>
+
+            <div class="fc-field">
+              <label>Your logo <span class="fc-unit">optional</span></label>
+              <div class="ig-logo-upload">
+                <div class="ig-logo-preview" id="igLogoPreview"><span class="ig-logo-placeholder">R</span></div>
+                <label class="btn btn-ghost ig-logo-btn" for="igLogoInput">Upload logo</label>
+                <input type="file" id="igLogoInput" accept="image/png,image/jpeg" style="display:none;">
+                <button type="button" class="ig-logo-remove" id="igLogoRemove" style="display:none;">Remove</button>
+              </div>
+              <p class="fc-field-note">PNG or JPG, shown at the top of your invoice. Stays in your browser — never uploaded anywhere.</p>
+            </div>
+
+            <div class="fc-field ig-field" data-field="fromName">
+              <label for="igFromName">Your business name</label>
+              <input class="input" type="text" id="igFromName" placeholder="e.g. Rareform Design Studio" autocomplete="off">
+            </div>
+
+            <div class="fc-row2">
+              <div class="fc-field" data-field="fromEmail">
+                <label for="igFromEmail">Your email <span class="fc-unit">optional</span></label>
+                <input class="input" type="email" id="igFromEmail" placeholder="hello@yourbusiness.com" autocomplete="off">
+              </div>
+              <div class="fc-field" data-field="fromAddress">
+                <label for="igFromAddress">Your address <span class="fc-unit">optional</span></label>
+                <input class="input" type="text" id="igFromAddress" placeholder="City, state" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="fc-field ig-field" data-field="toName">
+              <label for="igToName">Client name</label>
+              <input class="input" type="text" id="igToName" placeholder="e.g. Meridian Retail Pvt Ltd" autocomplete="off">
+            </div>
+
+            <div class="fc-row2">
+              <div class="fc-field" data-field="toEmail">
+                <label for="igToEmail">Client email <span class="fc-unit">optional</span></label>
+                <input class="input" type="email" id="igToEmail" placeholder="billing@client.com" autocomplete="off">
+              </div>
+              <div class="fc-field" data-field="toAddress">
+                <label for="igToAddress">Client address <span class="fc-unit">optional</span></label>
+                <input class="input" type="text" id="igToAddress" placeholder="City, state" autocomplete="off">
+              </div>
+            </div>
+          </div>
+
+          <div class="sw-panel" data-step="1">
+            <div class="sw-step-title">Step 2 of 4</div>
+            <h4 style="margin-bottom:6px;">Line items</h4>
+            <p class="sw-step-sub">Add what you're billing for — the total updates as you go.</p>
+
+            <div id="igLineItems"></div>
+            <button type="button" class="sw-add-line" id="igAddLine">+ Add line item</button>
+
+            <div class="ig-running-total">
+              <span>Total</span>
+              <strong id="igRunningTotal">₹0</strong>
+            </div>
+
+            <div class="fc-field" data-field="notes" style="margin-top:20px;">
+              <label for="igNotes">Notes / memo <span class="fc-unit">optional</span></label>
+              <textarea class="input" id="igNotes" placeholder="Payment terms, bank details, thank-you note…"></textarea>
+            </div>
+          </div>
+
+          <div class="sw-panel" data-step="2">
+            <div class="sw-step-title">Step 3 of 4</div>
+            <h4 style="margin-bottom:6px;">Invoice details</h4>
+            <p class="sw-step-sub">Invoice number, dates, and a PO number if your client needs one.</p>
+
+            <div class="fc-field ig-field" data-field="invoiceNumber">
+              <label for="igInvoiceNumber">Invoice number</label>
+              <input class="input" type="text" id="igInvoiceNumber" placeholder="INV-001" autocomplete="off">
+            </div>
+
+            <div class="fc-row2">
+              <div class="fc-field ig-field" data-field="invoiceDate">
+                <label for="igInvoiceDate">Invoice date</label>
+                <input class="input" type="date" id="igInvoiceDate">
+              </div>
+              <div class="fc-field ig-field" data-field="dueDate">
+                <label for="igDueDate">Due date</label>
+                <input class="input" type="date" id="igDueDate">
+              </div>
+            </div>
+
+            <div class="fc-field" data-field="poNumber">
+              <label for="igPoNumber">PO number <span class="fc-unit">optional</span></label>
+              <input class="input" type="text" id="igPoNumber" placeholder="e.g. PO-4471" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="sw-panel" data-step="3">
+            <div class="sw-step-title">Step 4 of 4</div>
+            <h4 style="margin-bottom:6px;">Review &amp; download</h4>
+            <p class="sw-step-sub">Check the details below, then download the invoice as a PDF.</p>
+
+            <div class="sw-review-grid">
+              <div class="sw-review-item"><span class="lab">Client</span><div class="val" id="igReviewClient">—</div></div>
+              <div class="sw-review-item"><span class="lab">Invoice no.</span><div class="val" id="igReviewNumber">—</div></div>
+              <div class="sw-review-item"><span class="lab">Due date</span><div class="val" id="igReviewDue">—</div></div>
+              <div class="sw-review-item"><span class="lab">Total amount</span><div class="val" id="igReviewTotal">—</div></div>
+            </div>
+
+            <div class="ig-errors" id="igErrors"></div>
+          </div>
+
+          <div class="sw-nav">
+            <button type="button" class="btn btn-ghost" id="igBackBtn">Back</button>
+            <button type="button" class="btn btn-primary" id="igNextBtn">Next</button>
+          </div>
+        </div>
+
+        <div class="fc-tool-col" id="igPreviewCol">
+          <div class="fc-result-head">Live preview</div>
+          <div class="ig-preview-badge" id="igCountBadge">1 line item</div>
+
+          <div class="ig-invoice" id="igInvoice">
+            <div class="ig-invoice-top">
+              <h4>Invoice</h4>
+              <div class="ig-invoice-logo" id="igInvoiceLogo"><img src="/assets/brand/Subtract.png" alt=""></div>
+            </div>
+            <div class="ig-invoice-cols ig-invoice-cols3">
+              <div>
+                <span class="lab">From</span>
+                <div class="val" id="igColFrom"></div>
+              </div>
+              <div>
+                <span class="lab">To</span>
+                <div class="val" id="igColTo"></div>
+              </div>
+              <div>
+                <span class="lab">Details</span>
+                <div class="ig-detail-row"><span class="dl">Invoice no.</span><span class="dv" id="igDetailNumber"></span></div>
+                <div class="ig-detail-row"><span class="dl">PO no.</span><span class="dv" id="igDetailPO"></span></div>
+              </div>
+            </div>
+            <table class="ig-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th class="num">Quantity</th>
+                  <th class="num">Unit price</th>
+                  <th class="num">Total</th>
+                </tr>
+              </thead>
+              <tbody id="igTableBody"></tbody>
+            </table>
+            <div class="ig-total-row"><span>Total</span><span class="num" id="igGrandTotal">₹0</span></div>
+            <div class="ig-invoice-cols ig-terms-memo">
+              <div>
+                <span class="lab">Terms</span>
+                <div class="ig-detail-row"><span class="dl">Invoice date</span><span class="dv" id="igTermDate"></span></div>
+                <div class="ig-detail-row"><span class="dl">Due date</span><span class="dv" id="igTermDue"></span></div>
+              </div>
+              <div>
+                <span class="lab">Memo</span>
+                <div class="val" id="igMemoPreview">—</div>
+              </div>
+            </div>
+            <div class="ig-invoice-footer">Powered by RAUSHCO</div>
+          </div>
+        </div>
+    </div>
+  </section>
+
+  <section class="fc-section" data-theme="neutral">
+    <div class="wrap">
+      <h2>Why a proper invoice matters</h2>
+      <div class="fc-points">
+        <div class="fc-point"><h3>Faster payment</h3><p>An invoice with clear line items, a due date, and a total that's easy to check gets paid faster than a casual message or a bank transfer request.</p></div>
+        <div class="fc-point"><h3>A paper trail for both sides</h3><p>A dated, numbered invoice is the record you and your client both point to if there's ever a dispute about what was billed or when it was due.</p></div>
+        <div class="fc-point"><h3>Looks like a real business</h3><p>A clean, itemized PDF signals you run things properly — which matters just as much for a freelancer's first client as it does for a growing team.</p></div>
+        <div class="fc-point"><h3>One form, every invoice</h3><p>Keep the same From details each time and just swap in the client and line items — the invoice number and dates default sensibly so you can move fast.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bb-faq-section" data-theme="purple">
+    <div class="wrap bb-faq-wrap">
+      <h2>Frequently asked questions</h2>
+      <div id="faqList">
+        <div class="bb-faq-item open" data-faq="0">
+          <button class="bb-faq-q"><span class="t">Does this calculate tax or GST for me?</span><svg class="bb-faq-chevron" viewBox="-20 -20 40 40" fill="none"><line x1="-10" y1="-5" x2="0" y2="5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="10" y1="-5" x2="0" y2="5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+          <div class="bb-faq-a"><div class="bb-faq-a-inner"><p>No. This tool totals up your line items as entered — if you need to add tax, add it as its own line item at the rate that applies to your business and location.</p></div></div>
+        </div>
+        <div class="bb-faq-item" data-faq="1">
+          <button class="bb-faq-q"><span class="t">Can I add more than a few line items?</span><svg class="bb-faq-chevron" viewBox="-20 -20 40 40" fill="none"><line x1="-10" y1="-5" x2="0" y2="5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="10" y1="-5" x2="0" y2="5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+          <div class="bb-faq-a"><div class="bb-faq-a-inner"><p>Yes — click "Add line item" as many times as you need. If your items run past one page, the PDF automatically continues onto additional pages with the total on the last one.</p></div></div>
+        </div>
+        <div class="bb-faq-item" data-faq="2">
+          <button class="bb-faq-q"><span class="t">Does this send the invoice to my client?</span><svg class="bb-faq-chevron" viewBox="-20 -20 40 40" fill="none"><line x1="-10" y1="-5" x2="0" y2="5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="10" y1="-5" x2="0" y2="5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+          <div class="bb-faq-a"><div class="bb-faq-a-inner"><p>No — this only generates the PDF and downloads it to your device. You send it to your client yourself, however you'd normally share a document with them.</p></div></div>
+        </div>
+        <div class="bb-faq-item" data-faq="3">
+          <button class="bb-faq-q"><span class="t">Does this tool store or send my details anywhere?</span><svg class="bb-faq-chevron" viewBox="-20 -20 40 40" fill="none"><line x1="-10" y1="-5" x2="0" y2="5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="10" y1="-5" x2="0" y2="5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+          <div class="bb-faq-a"><div class="bb-faq-a-inner"><p>No. Every field stays in your browser tab and the PDF is built there too — nothing you type is uploaded or saved anywhere. There's no account or sign-in involved.</p></div></div>
+        </div>
+        <div class="bb-faq-item" data-faq="4">
+          <button class="bb-faq-q"><span class="t">Can I reuse the same invoice number twice?</span><svg class="bb-faq-chevron" viewBox="-20 -20 40 40" fill="none"><line x1="-10" y1="-5" x2="0" y2="5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="10" y1="-5" x2="0" y2="5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+          <div class="bb-faq-a"><div class="bb-faq-a-inner"><p>You can, but it's best practice to keep every invoice number unique so you and your client can tell them apart. This tool suggests "INV-001" as a starting point — you're free to edit it to match your own numbering.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bb-cta-band" data-theme="purple">
+    <div class="wrap bb-cta-band-inner">
+      <h2>Need more than an invoice?</h2>
+      <p class="sub">Open a Raushco account to send payments, track collections, and manage everything else in one place.</p>
+      <a class="btn btn-primary btn-lg" href="#">Open account</a>
+    </div>
+  </section>
+
+</main>
+
+<footer data-theme="dark">
+  <div class="wrap">
+    <div class="foot-brand">
+      <a class="brand" href="/#top"><img class="mk" src="/assets/brand/Subtract.png" alt="Raushco"> Raushco</a>
+      <p class="foot-tag">Banking, credit cards, treasury, and finance ops in one platform.</p>
+    </div>
+    <div class="foot-grid-m">
+      <div class="foot-col"><h4>Personal</h4><a href="/savings-account">Savings Account</a><a href="/fixed-deposit">Fixed Deposits</a><a href="/recurring-deposit">Recurring Deposits</a><a href="/forex-remittance">Forex &amp; Remittance</a><a href="/gold-silver">Gold &amp; Silver</a><a href="/mutual-funds">Mutual Funds &amp; SIPs</a><a href="/bonds">Bonds</a><a href="/nps">NPS</a><a href="/corporate-nps">Corporate NPS</a><a href="/nps-vatsalya">NPS Vatsalya</a><a href="/insurance">Insurance</a><a href="/fd-backed-credit-card">FD-Backed Credit Card</a><a href="/personal-loans">Personal Loans</a><a href="/loan-against-fd">Loan Against FD</a><a href="/gold-loan">Gold Loan</a></div>
+      <div class="foot-col"><h4>Business<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Coming soon</span></h4><a href="/business-banking">Business Checking &amp; Savings</a><a href="/treasury">Treasury</a><a href="/credit">Business Credit Cards</a><a href="/working-capital-loans">Working Capital Loans</a><a href="/venture-debt">Venture Debt</a><a href="/business-payments">Payments</a><a href="#">Bill Pay</a><a href="/invoicing">Invoicing</a><a href="/spend-management">Spend Management</a><a href="#">Books</a><a href="/accounting-integrations">Accounting Integrations</a><a href="#">Payroll</a><a href="/invoice-discounting">Invoice Discounting</a><a href="/collections">Collections</a></div>
+      <div class="foot-col"><h4>Platform</h4><a href="/pricing">Pricing</a><a href="#">Switch to Raushco</a><a href="#">Command</a><a href="#">Insights</a><a href="#">API</a><a href="#">Perks</a></div>
+      <div class="foot-col"><h4>Resources</h4><a href="#">Help Center</a><a href="/blog">Blog</a><a href="/tools">Tools</a><a href="#">Events</a><a href="/releases">Product Releases</a><a href="#">FAQs</a></div>
+      <div class="foot-col"><h4>Solutions</h4><a href="/tech-ai-startups">Tech &amp; AI Startups</a><a href="/ecommerce">Ecommerce</a><a href="/agencies-and-consultants">Agencies, Consultants &amp; Firms</a><a href="/vc-funds">VC Funds</a><a href="/web3">Web3 &amp; Crypto</a><a href="/accounting-firms">Accounting Firms</a><a href="#">SaaS</a><a href="#">LLCs</a><a href="#">Real Estate &amp; Construction</a><a href="#">Healthcare Services</a></div>
+      <div class="foot-col"><h4>Account</h4><a href="https://dev.raushco.com/create-account">Open Account</a><a href="https://dev.raushco.com/login">Log In</a><a href="#">iOS</a><a href="#">Android</a></div>
+      <div class="foot-col"><h4>About</h4><a href="#">How Raushco Works</a><a href="/about">Our Story</a><a href="/jobs">Careers</a><a href="/partnerships">Partnerships</a><a href="/contact">Contact</a><a href="/legal">Legal</a><a href="/legal/privacy">Privacy Policy</a></div>
+      <div class="foot-col"><h4>Follow Us</h4><a href="#">X</a><a href="#">LinkedIn</a><a href="#">YouTube</a><a href="#">Instagram</a></div>
+    </div>
+  </div>
+</footer>
+
+<section class="foot-disclaimers" data-theme="dark">
+  <div class="wrap">
+    <div class="disc-grid-m">
+      <h2>Disclaimers and footnotes</h2>
+      <div class="disc-content-m">
+        <p>Raushco is a fintech platform, not a bank. Deposit and card products are provided through our partner banks and NBFCs, as applicable, and are governed by each partner's own terms.</p>
+        <p>The Invoice Template is a free formatting tool only. It does not constitute tax, legal, or accounting advice, and Raushco is not responsible for how invoices generated here are used, sent, or accepted by any client or tax authority. Please verify your own invoicing and tax compliance requirements.</p>
+        <p class="disc-copyright">© 2026 Raushco. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="/assets/js/step-wizard.js"></script>
+<script>
+  // Placeholder links (href="#") shouldn't append "#" to the URL bar.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href="#"]');
+    if (a) e.preventDefault();
+  });
+
+  // Mega-menu: click to open, click elsewhere to close.
+  document.querySelectorAll('.nav-item').forEach(function (item) {
+    var trigger = item.querySelector('.nav-drop-trigger');
+    if (!trigger) return;
+    trigger.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.nav-item.open').forEach(function (o) { o.classList.remove('open'); });
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+  document.addEventListener('click', function () {
+    document.querySelectorAll('.nav-item.open').forEach(function (o) { o.classList.remove('open'); });
+  });
+
+  var navEl = document.getElementById('nav');
+  addEventListener('scroll', function () { navEl.classList.toggle('scrolled', scrollY > 8); }, { passive: true });
+  var navBurger = document.getElementById('navBurger');
+  if (navBurger) navBurger.addEventListener('click', function () {
+    navEl.classList.toggle('menu-open');
+    navBurger.innerHTML = navEl.classList.contains('menu-open') ? '&#10005;' : '&#9776;';
+  });
+
+  // FAQ accordion (single-open).
+  document.querySelectorAll('#faqList .bb-faq-q').forEach(function (q) {
+    q.addEventListener('click', function () {
+      var item = q.closest('.bb-faq-item');
+      var willOpen = !item.classList.contains('open');
+      document.querySelectorAll('#faqList .bb-faq-item').forEach(function (o) { o.classList.remove('open'); });
+      if (willOpen) item.classList.add('open');
+    });
+  });
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var els = {
+    logoInput: document.getElementById('igLogoInput'),
+    logoPreview: document.getElementById('igLogoPreview'),
+    logoRemove: document.getElementById('igLogoRemove'),
+    invoiceLogoBox: document.getElementById('igInvoiceLogo'),
+    fromName: document.getElementById('igFromName'),
+    fromEmail: document.getElementById('igFromEmail'),
+    fromAddress: document.getElementById('igFromAddress'),
+    toName: document.getElementById('igToName'),
+    toEmail: document.getElementById('igToEmail'),
+    toAddress: document.getElementById('igToAddress'),
+    lineItems: document.getElementById('igLineItems'),
+    addLineBtn: document.getElementById('igAddLine'),
+    runningTotal: document.getElementById('igRunningTotal'),
+    notes: document.getElementById('igNotes'),
+    invoiceNumber: document.getElementById('igInvoiceNumber'),
+    invoiceDate: document.getElementById('igInvoiceDate'),
+    dueDate: document.getElementById('igDueDate'),
+    poNumber: document.getElementById('igPoNumber'),
+    errors: document.getElementById('igErrors'),
+    countBadge: document.getElementById('igCountBadge'),
+    colFrom: document.getElementById('igColFrom'),
+    colTo: document.getElementById('igColTo'),
+    detailNumber: document.getElementById('igDetailNumber'),
+    detailPO: document.getElementById('igDetailPO'),
+    termDate: document.getElementById('igTermDate'),
+    termDue: document.getElementById('igTermDue'),
+    memoPreview: document.getElementById('igMemoPreview'),
+    tableBody: document.getElementById('igTableBody'),
+    grandTotal: document.getElementById('igGrandTotal'),
+    indicator: document.getElementById('igIndicator'),
+    backBtn: document.getElementById('igBackBtn'),
+    nextBtn: document.getElementById('igNextBtn'),
+    reviewClient: document.getElementById('igReviewClient'),
+    reviewNumber: document.getElementById('igReviewNumber'),
+    reviewDue: document.getElementById('igReviewDue'),
+    reviewTotal: document.getElementById('igReviewTotal')
+  };
+
+  var wizard; // assigned once validate()/render()/generatePdf() below are defined
+  var logoDataUrl = null; // user-uploaded logo (data URL) — kept in memory only, never sent anywhere
+  var logoAspect = 1; // naturalWidth / naturalHeight, so the PDF can keep a rectangular logo's proportions
+
+  els.logoInput.addEventListener('change', function () {
+    var file = els.logoInput.files && els.logoInput.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      logoDataUrl = reader.result;
+      var probe = new Image();
+      probe.onload = function () {
+        logoAspect = probe.naturalWidth / probe.naturalHeight || 1;
+      };
+      probe.src = logoDataUrl;
+      els.logoPreview.innerHTML = '<img src="' + logoDataUrl + '" alt="">';
+      els.logoRemove.style.display = 'inline';
+      els.invoiceLogoBox.innerHTML = '<img src="' + logoDataUrl + '" alt="">';
+    };
+    reader.readAsDataURL(file);
+  });
+
+  els.logoRemove.addEventListener('click', function () {
+    logoDataUrl = null;
+    logoAspect = 1;
+    els.logoInput.value = '';
+    els.logoPreview.innerHTML = '<span class="ig-logo-placeholder">R</span>';
+    els.logoRemove.style.display = 'none';
+    els.invoiceLogoBox.innerHTML = '<img src="/assets/brand/Subtract.png" alt="">';
+  });
+
+  function fmtINR(n) {
+    if (!isFinite(n)) return '₹0';
+    return '₹' + Math.round(n).toLocaleString('en-IN');
+  }
+
+  // jsPDF's built-in "helvetica" font has no ₹ (U+20B9) glyph — passing it
+  // to doc.text() corrupts that line's character spacing. Use this instead
+  // of fmtINR() for any text drawn directly into the PDF.
+  function fmtINRPdf(n) {
+    if (!isFinite(n)) return 'Rs. 0';
+    return 'Rs. ' + Math.round(n).toLocaleString('en-IN');
+  }
+
+  function toISODate(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function fmtDateDisplay(v) {
+    if (!v) return '';
+    var d = new Date(v + 'T00:00:00');
+    if (isNaN(d.getTime())) return v;
+    return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+
+  // Line-item rows -------------------------------------------------------
+
+  function lineTotal(item) {
+    if (!isFinite(item.qty) || !isFinite(item.price) || item.qty <= 0 || item.price < 0) return NaN;
+    return item.qty * item.price;
+  }
+
+  function wireRow(row) {
+    row.querySelectorAll('.li-desc, .li-qty, .li-price').forEach(function (inp) {
+      inp.addEventListener('input', render);
+    });
+    row.querySelector('.sw-li-remove').addEventListener('click', function () {
+      var rows = els.lineItems.querySelectorAll('.sw-lineitem');
+      if (rows.length <= 1) return;
+      row.remove();
+      render();
+    });
+  }
+
+  function addRow(desc, qty, price) {
+    var row = document.createElement('div');
+    row.className = 'sw-lineitem';
+    row.innerHTML =
+      '<input class="input li-desc" type="text" placeholder="Description" value="' + (desc ? SW.escapeHtml(desc) : '') + '">' +
+      '<input class="input li-qty" type="number" min="0" step="1" placeholder="Qty" value="' + (qty || '') + '">' +
+      '<input class="input li-price" type="number" min="0" step="1" placeholder="Unit price" value="' + (price || '') + '">' +
+      '<div class="sw-li-total">₹0</div>' +
+      '<button type="button" class="sw-li-remove" aria-label="Remove line item">&times;</button>';
+    els.lineItems.appendChild(row);
+    wireRow(row);
+    return row;
+  }
+
+  els.addLineBtn.addEventListener('click', function () {
+    addRow();
+    render();
+  });
+
+  function getItems() {
+    return Array.prototype.slice.call(els.lineItems.querySelectorAll('.sw-lineitem')).map(function (row) {
+      return {
+        desc: row.querySelector('.li-desc').value.trim(),
+        qty: parseFloat(row.querySelector('.li-qty').value),
+        price: parseFloat(row.querySelector('.li-price').value),
+        row: row
+      };
+    });
+  }
+
+  // State / validation ----------------------------------------------------
+
+  function collectState() {
+    return {
+      fromName: els.fromName.value.trim(),
+      fromEmail: els.fromEmail.value.trim(),
+      fromAddress: els.fromAddress.value.trim(),
+      toName: els.toName.value.trim(),
+      toEmail: els.toEmail.value.trim(),
+      toAddress: els.toAddress.value.trim(),
+      items: getItems(),
+      notes: els.notes.value.trim(),
+      invoiceNumber: els.invoiceNumber.value.trim(),
+      invoiceDate: els.invoiceDate.value,
+      dueDate: els.dueDate.value,
+      poNumber: els.poNumber.value.trim()
+    };
+  }
+
+  function grandTotal(state) {
+    return state.items.reduce(function (sum, item) {
+      var t = lineTotal(item);
+      return sum + (isFinite(t) ? t : 0);
+    }, 0);
+  }
+
+  function validateAll(state) {
+    var errs = [];
+    if (!state.fromName) errs.push('Your business name is required.');
+    if (!state.toName) errs.push('Client name is required.');
+    if (!state.items.some(function (i) { return isFinite(lineTotal(i)) && lineTotal(i) > 0; })) errs.push('Add at least one line item with a quantity and unit price greater than zero.');
+    if (!state.invoiceNumber) errs.push('Invoice number is required.');
+    if (!state.invoiceDate) errs.push('Invoice date is required.');
+    if (!state.dueDate) errs.push('Due date is required.');
+    return errs;
+  }
+
+  function showErrors(errs) {
+    if (!errs.length) { els.errors.classList.remove('show'); els.errors.innerHTML = ''; return; }
+    els.errors.classList.add('show');
+    els.errors.innerHTML = '<strong>Please fix the following:</strong><ul>' + errs.map(function (e) { return '<li>' + SW.escapeHtml(e) + '</li>'; }).join('') + '</ul>';
+  }
+
+  // Live preview render ----------------------------------------------------
+
+  function render() {
+    var state = collectState();
+    var total = grandTotal(state);
+    var validItemCount = state.items.filter(function (i) { return isFinite(lineTotal(i)) && lineTotal(i) > 0; }).length;
+
+    els.countBadge.textContent = validItemCount === 1 ? '1 line item' : validItemCount + ' line items';
+
+    // Per-row live totals + remove-button gating.
+    var rows = els.lineItems.querySelectorAll('.sw-lineitem');
+    rows.forEach(function (row) {
+      var qty = parseFloat(row.querySelector('.li-qty').value);
+      var price = parseFloat(row.querySelector('.li-price').value);
+      var t = lineTotal({ qty: qty, price: price });
+      row.querySelector('.sw-li-total').textContent = isFinite(t) ? fmtINR(t) : '₹0';
+      row.querySelector('.sw-li-remove').disabled = rows.length <= 1;
+    });
+
+    els.runningTotal.textContent = fmtINR(total);
+
+    // Header columns.
+    var fromBits = [SW.skelOr(state.fromName, 110)];
+    if (state.fromAddress) fromBits.push('<span style="font-size:11.5px;color:var(--pb-base-600);">' + SW.escapeHtml(state.fromAddress) + '</span>');
+    if (state.fromEmail) fromBits.push('<span style="font-size:11.5px;color:var(--pb-base-600);">' + SW.escapeHtml(state.fromEmail) + '</span>');
+    els.colFrom.innerHTML = fromBits.join('<br>');
+
+    var toBits = [SW.skelOr(state.toName, 110)];
+    if (state.toAddress) toBits.push('<span style="font-size:11.5px;color:var(--pb-base-600);">' + SW.escapeHtml(state.toAddress) + '</span>');
+    if (state.toEmail) toBits.push('<span style="font-size:11.5px;color:var(--pb-base-600);">' + SW.escapeHtml(state.toEmail) + '</span>');
+    els.colTo.innerHTML = toBits.join('<br>');
+
+    els.detailNumber.innerHTML = SW.skelOr(state.invoiceNumber, 50);
+    els.detailPO.innerHTML = state.poNumber ? SW.escapeHtml(state.poNumber) : '<span class="sw-skel" style="width:50px;">&nbsp;</span>';
+    els.termDate.innerHTML = SW.skelOr(state.invoiceDate ? fmtDateDisplay(state.invoiceDate) : '', 60);
+    els.termDue.innerHTML = SW.skelOr(state.dueDate ? fmtDateDisplay(state.dueDate) : '', 60);
+
+    // Line-item table.
+    var bodyHtml = '';
+    state.items.forEach(function (item) {
+      var t = lineTotal(item);
+      bodyHtml += '<tr>' +
+        '<td>' + SW.skelOr(item.desc, 130) + '</td>' +
+        '<td class="num">' + (isFinite(item.qty) ? SW.escapeHtml(String(item.qty)) : '<span class="sw-skel" style="width:24px;">&nbsp;</span>') + '</td>' +
+        '<td class="num">' + (isFinite(item.price) ? fmtINR(item.price) : '<span class="sw-skel" style="width:40px;">&nbsp;</span>') + '</td>' +
+        '<td class="num">' + (isFinite(t) ? '<span class="sw-fill">' + fmtINR(t) + '</span>' : '₹0') + '</td>' +
+        '</tr>';
+    });
+    els.tableBody.innerHTML = bodyHtml;
+    els.grandTotal.textContent = fmtINR(total);
+
+    els.memoPreview.innerHTML = state.notes ? SW.escapeHtml(state.notes) : '<span class="sw-skel" style="width:100%;">&nbsp;</span>';
+
+    // Step 4 review summary.
+    els.reviewClient.textContent = state.toName || '—';
+    els.reviewNumber.textContent = state.invoiceNumber || '—';
+    els.reviewDue.textContent = state.dueDate ? fmtDateDisplay(state.dueDate) : '—';
+    els.reviewTotal.textContent = total > 0 ? fmtINR(total) : '—';
+
+    if (wizard) wizard.refreshGating();
+  }
+
+  ['input', 'change'].forEach(function (evt) {
+    [els.fromName, els.fromEmail, els.fromAddress, els.toName, els.toEmail, els.toAddress,
+     els.notes, els.invoiceNumber, els.invoiceDate, els.dueDate, els.poNumber].forEach(function (el) {
+      el.addEventListener(evt, render);
+    });
+  });
+
+  // PDF generation ----------------------------------------------------------
+
+  // Same generic A4 invoice anatomy as the live preview card (.ig-invoice):
+  // top accent bar, big title + bold meta line, From/Bill-to columns, a
+  // tinted table header, a highlighted total band, and a light-grey
+  // "Powered by RAUSHCO" footer — not any one product's specific design.
+  var PDF_PURPLE = [82, 102, 235];
+  var PDF_PURPLE_DARK = [67, 84, 200];
+  var PDF_INK = [32, 31, 28];
+  var PDF_MUTED = [118, 113, 101];
+  var PDF_TINT = [246, 245, 242];
+  var PDF_PURPLE_TINT = [243, 244, 254];
+  var PDF_LIGHT_GREY = [183, 181, 201];
+  var PDF_MARGIN = 20;
+
+  function addAccentBar(doc, pageW) {
+    doc.setFillColor.apply(doc, PDF_PURPLE);
+    doc.rect(0, 0, pageW, 3, 'F');
+  }
+
+  function drawMetaLine(doc, x, y, pairs) {
+    var cx = x;
+    pairs.forEach(function (p, i) {
+      if (i > 0) {
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.setTextColor.apply(doc, PDF_MUTED);
+        doc.text('   ·   ', cx, y);
+        cx += doc.getTextWidth('   ·   ');
+      }
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10);
+      doc.setTextColor.apply(doc, PDF_MUTED);
+      var labelTxt = p.label + ' ';
+      doc.text(labelTxt, cx, y);
+      cx += doc.getTextWidth(labelTxt);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor.apply(doc, PDF_INK);
+      doc.text(p.value, cx, y);
+      cx += doc.getTextWidth(p.value);
+    });
+    doc.setTextColor.apply(doc, PDF_INK);
+  }
+
+  // Truncates text with an ellipsis so a long user-typed value (PO number,
+  // invoice number, etc.) never overlaps its label or runs past the page —
+  // jsPDF has no built-in "fit to width" text helper.
+  function truncateToWidth(doc, text, maxWidth) {
+    if (doc.getTextWidth(text) <= maxWidth) return text;
+    var t = text;
+    while (t.length > 1 && doc.getTextWidth(t + '…') > maxWidth) t = t.slice(0, -1);
+    return t + '…';
+  }
+
+  function drawTableHeader(doc, margin, pageW, yy) {
+    doc.setFillColor.apply(doc, PDF_TINT);
+    doc.roundedRect(margin, yy - 5, pageW - margin * 2, 9, 1.4, 1.4, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.setTextColor.apply(doc, PDF_MUTED);
+    doc.text('DESCRIPTION', margin + 3, yy);
+    doc.text('QTY', pageW - margin - 70, yy, { align: 'right' });
+    doc.text('UNIT PRICE', pageW - margin - 38, yy, { align: 'right' });
+    doc.text('TOTAL', pageW - margin - 3, yy, { align: 'right' });
+    doc.setTextColor.apply(doc, PDF_INK);
+    return yy + 11;
+  }
+
+  function generatePdf() {
+    var state = collectState();
+    var errs = validateAll(state);
+    showErrors(errs);
+    if (errs.length) return;
+
+    var total = grandTotal(state);
+    var doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+    var pageW = doc.internal.pageSize.getWidth();
+    var pageH = doc.internal.pageSize.getHeight();
+    var margin = PDF_MARGIN;
+    var y = 24;
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(20);
+    doc.setTextColor.apply(doc, PDF_INK);
+    doc.text('Invoice', margin, y);
+
+    if (logoDataUrl) {
+      var logoFormat = /^data:image\/png/.test(logoDataUrl) ? 'PNG' : 'JPEG';
+      // Height stays fixed; width follows the logo's real aspect ratio
+      // (capped so a very wide logo doesn't run into the title) and the
+      // box grows leftward off the right margin, same as on screen.
+      var logoH = 14;
+      var logoW = Math.min(logoH * logoAspect, 46);
+      try {
+        doc.addImage(logoDataUrl, logoFormat, pageW - margin - logoW, y - logoH + 4, logoW, logoH);
+      } catch (e) { /* unsupported image data — skip rather than break PDF generation */ }
+    }
+
+    y += 14;
+
+    // Three-column header: FROM / TO / DETAILS — same anatomy as the
+    // on-screen live-preview card (.ig-invoice-cols3).
+    var col1X = margin;
+    var col2X = margin + (pageW - margin * 2) * 0.38;
+    var col3X = margin + (pageW - margin * 2) * 0.72;
+    var colWidth = (pageW - margin * 2) * 0.32;
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.setTextColor.apply(doc, PDF_MUTED);
+    doc.text('FROM', col1X, y);
+    doc.text('TO', col2X, y);
+    doc.text('DETAILS', col3X, y);
+    y += 6;
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10.5);
+    doc.setTextColor.apply(doc, PDF_INK);
+    var fromLines = [state.fromName]
+      .concat(state.fromAddress ? doc.splitTextToSize(state.fromAddress, colWidth) : [])
+      .concat(state.fromEmail ? [state.fromEmail] : []);
+    var toLines = [state.toName]
+      .concat(state.toAddress ? doc.splitTextToSize(state.toAddress, colWidth) : [])
+      .concat(state.toEmail ? [state.toEmail] : []);
+    doc.text(fromLines, col1X, y);
+    doc.text(toLines, col2X, y);
+
+    var dy = y;
+    var detailValMaxW = pageW - margin - col3X - 32;
+    doc.setFontSize(9.5);
+    doc.setTextColor.apply(doc, PDF_MUTED);
+    doc.text('Invoice no.', col3X, dy);
+    doc.setTextColor.apply(doc, PDF_INK);
+    doc.text(truncateToWidth(doc, state.invoiceNumber || '-', detailValMaxW), pageW - margin, dy, { align: 'right' });
+    dy += 5.5;
+    if (state.poNumber) {
+      doc.setTextColor.apply(doc, PDF_MUTED);
+      doc.text('PO no.', col3X, dy);
+      doc.setTextColor.apply(doc, PDF_INK);
+      doc.text(truncateToWidth(doc, state.poNumber, detailValMaxW), pageW - margin, dy, { align: 'right' });
+    }
+
+    y += Math.max(fromLines.length, toLines.length) * 5.4 + 10;
+    doc.setDrawColor.apply(doc, [225, 223, 217]);
+    doc.line(margin, y, pageW - margin, y);
+    y += 11;
+
+    y = drawTableHeader(doc, margin, pageW, y);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+
+    state.items.forEach(function (item) {
+      var amt = lineTotal(item);
+      if (y > pageH - 60) {
+        doc.addPage();
+        y = 24;
+        y = drawTableHeader(doc, margin, pageW, y);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+      }
+      doc.setTextColor.apply(doc, PDF_INK);
+      var descLines = doc.splitTextToSize(item.desc || '-', pageW - margin * 2 - 110);
+      doc.text(descLines, margin + 2, y);
+      doc.text(isFinite(item.qty) ? String(item.qty) : '-', pageW - margin - 70, y, { align: 'right' });
+      doc.text(isFinite(item.price) ? fmtINRPdf(item.price) : '-', pageW - margin - 38, y, { align: 'right' });
+      doc.text(isFinite(amt) ? fmtINRPdf(amt) : '-', pageW - margin - 3, y, { align: 'right' });
+      y += Math.max(descLines.length, 1) * 5.6 + 4;
+      doc.setDrawColor.apply(doc, [235, 233, 229]);
+      doc.line(margin, y - 2, pageW - margin, y - 2);
+    });
+
+    // Plain Total row — flat, no highlight band, matching .ig-total-row.
+    y += 10;
+    if (y > pageH - 60) { doc.addPage(); y = 24; }
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(14);
+    doc.setTextColor.apply(doc, PDF_INK);
+    doc.text('Total', margin, y);
+    doc.setTextColor.apply(doc, PDF_PURPLE_DARK);
+    doc.text(fmtINRPdf(total), pageW - margin - 3, y, { align: 'right' });
+    doc.setTextColor.apply(doc, PDF_INK);
+    y += 14;
+
+    // Terms / Memo footer — same two-column anatomy as .ig-terms-memo.
+    if (y > pageH - 60) { doc.addPage(); y = 24; }
+    doc.setDrawColor.apply(doc, [225, 223, 217]);
+    doc.line(margin, y, pageW - margin, y);
+    y += 11;
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.setTextColor.apply(doc, PDF_MUTED);
+    doc.text('TERMS', col1X, y);
+    doc.text('MEMO', col2X, y);
+    y += 6;
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9.5);
+    var termY = y;
+    doc.setTextColor.apply(doc, PDF_MUTED);
+    doc.text('Invoice date', col1X, termY);
+    doc.setTextColor.apply(doc, PDF_INK);
+    doc.text(fmtDateDisplay(state.invoiceDate), col1X + 28, termY);
+    termY += 5.5;
+    doc.setTextColor.apply(doc, PDF_MUTED);
+    doc.text('Due date', col1X, termY);
+    doc.setTextColor.apply(doc, PDF_INK);
+    doc.text(fmtDateDisplay(state.dueDate), col1X + 28, termY);
+
+    var memoLines = state.notes ? doc.splitTextToSize(state.notes, pageW - col2X - margin) : [];
+    if (memoLines.length) doc.text(memoLines, col2X, y);
+    y += Math.max(2, memoLines.length) * 5.5 + 10;
+
+    var footerY = pageH - 16;
+    doc.setDrawColor.apply(doc, [225, 223, 217]);
+    doc.line(margin, footerY - 6, pageW - margin, footerY - 6);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor.apply(doc, PDF_LIGHT_GREY);
+    doc.text('Powered by RAUSHCO', pageW / 2, footerY, { align: 'center' });
+    doc.setTextColor.apply(doc, [0, 0, 0]);
+
+    var safeClient = (state.toName || 'client').replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+    var safeNumber = (state.invoiceNumber || 'invoice').replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+    doc.save('invoice-' + safeNumber + '-' + safeClient + '.pdf');
+  }
+
+  // Wizard ------------------------------------------------------------------
+
+  function initDefaults() {
+    var today = new Date();
+    els.invoiceDate.value = toISODate(today);
+    var due = new Date(today);
+    due.setDate(due.getDate() + 15);
+    els.dueDate.value = toISODate(due);
+    els.invoiceNumber.value = 'INV-001';
+    addRow();
+  }
+  initDefaults();
+
+  wizard = SW.createWizard({
+    panels: Array.prototype.slice.call(document.querySelectorAll('#igTool .sw-panel')),
+    steps: [
+      { title: 'From/To', validate: function () { var s = collectState(); return !!s.fromName && !!s.toName; } },
+      { title: 'Line items', validate: function () { var s = collectState(); return s.items.some(function (i) { return isFinite(lineTotal(i)) && lineTotal(i) > 0; }); } },
+      { title: 'Details', validate: function () { var s = collectState(); return !!s.invoiceNumber && !!s.invoiceDate && !!s.dueDate; } },
+      { title: 'Review' }
+    ],
+    indicatorEl: els.indicator,
+    backBtn: els.backBtn,
+    nextBtn: els.nextBtn,
+    submitLabel: 'Download PDF',
+    onChange: render,
+    onSubmit: generatePdf
+  });
+
+  render();
+  wizard.render();
+})();
+</script>
+
+<script src="/assets/js/app-download.js" defer></script>
+</body>
+</html>

@@ -9,12 +9,12 @@
 <style>
   @font-face {
     font-family: 'Inter';
-    src: url('../assets/fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+    src: url('/assets/fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
     font-weight: 300 800; font-style: normal; font-display: swap;
   }
   @font-face {
     font-family: 'Geist Mono';
-    src: url('../assets/fonts/GeistMono-VariableFont_wght.ttf') format('truetype');
+    src: url('/assets/fonts/GeistMono-VariableFont_wght.ttf') format('truetype');
     font-weight: 400 600; font-style: normal; font-display: swap;
   }
 
@@ -302,7 +302,7 @@
   
   .hero-clip { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
   
-  .hero-bg { position: absolute; inset: -160px; background: #10101a url('../assets/images/hero-personal-banking.jpg') center center / cover no-repeat;
+  .hero-bg { position: absolute; inset: -160px; background: #10101a url('/assets/images/hero-personal-banking.jpg') center center / cover no-repeat;
     filter: blur(48px) saturate(.7) brightness(.95); }
   
   
@@ -779,13 +779,13 @@
   .qr-modal-code { display: inline-block; background: #f6f7f9; border-radius: 16px; padding: 14px; line-height: 0; }
   .qr-modal-code img { display: block; width: 176px; height: 176px; }
 </style>
-<style id="soon-pill-css">.soon-pill{display:inline-flex;align-items:center;gap:6px;margin:0 0 18px;padding:5px 12px 5px 10px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:13px;font-weight:600;line-height:1.2;letter-spacing:.01em;box-shadow:0 0 0 1px rgba(75,75,200,.18) inset}.soon-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#5B5BD6}</style>
+<style id="soon-pill-css">.bb-hero-inner{position:relative}.soon-pill{position:absolute;left:50%;top:0;transform:translate(-50%,calc(-100% - 14px));white-space:nowrap;display:inline-flex;align-items:center;gap:6px;margin:0;padding:5px 12px 5px 10px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:13px;font-weight:600;line-height:1.2;letter-spacing:.01em;box-shadow:0 0 0 1px rgba(75,75,200,.18) inset}.soon-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#5B5BD6}</style>
 </head>
 <body>
 
   <nav class="nav" id="nav" data-theme="dark">
     <div class="nav-inner">
-      <a class="brand" href="https://raushco.com/"><img class="mk" src="../assets/brand/Subtract.png" alt="Raushco"> Raushco</a>
+      <a class="brand" href="https://raushco.com/"><img class="mk" src="/assets/brand/Subtract.png" alt="Raushco"> Raushco</a>
       <div class="nav-links">
         <div class="nav-item">
           <a href="#" class="nav-drop-trigger">Personal <span class="caret"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
@@ -795,39 +795,39 @@
                 <h4>Banking</h4>
                 <p>Everyday accounts and money movement.</p>
                 <span class="mega-label">Products</span>
-                <a href="../savings-account/index.html">Savings Account</a>
-                <a href="../fixed-deposit/index.html">Fixed Deposits</a>
-                <a href="../recurring-deposit/index.html">Recurring Deposits</a>
-                <a href="../forex-remittance/index.html">Forex &amp; Remittance</a>
+                <a href="/savings-account">Savings Account</a>
+                <a href="/fixed-deposit">Fixed Deposits</a>
+                <a href="/recurring-deposit">Recurring Deposits</a>
+                <a href="/forex-remittance">Forex &amp; Remittance<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></a>
               </div>
               <div class="mega-col">
                 <h4>Investments</h4>
                 <p>Grow your money beyond a savings rate.</p>
                 <span class="mega-label">Products</span>
-                <a href="../gold-silver/index.html">Gold &amp; Silver</a>
-                <a href="../mutual-funds/index.html">Mutual Funds &amp; SIPs</a>
-                <a href="../bonds/index.html">Bonds</a>
+                <a href="/gold-silver">Gold &amp; Silver</a>
+                <a href="/mutual-funds">Mutual Funds &amp; SIPs<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></a>
+                <a href="/bonds">Bonds<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></a>
               </div>
               <div class="mega-col">
                 <h4>Retirement &amp; Insurance</h4>
                 <p>Plan for later, and protect what you have.</p>
                 <span class="mega-label">Products</span>
-                <a href="../nps/index.html">NPS</a>
-                <a href="../corporate-nps/index.html">Corporate NPS</a>
-                <a href="../nps-vatsalya/index.html">NPS Vatsalya</a>
-                <a href="../insurance/index.html">Insurance</a>
+                <a href="/nps">NPS</a>
+                <a href="/corporate-nps">Corporate NPS</a>
+                <a href="/nps-vatsalya">NPS Vatsalya<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></a>
+                <a href="/insurance">Insurance<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></a>
               </div>
               <div class="mega-col">
                 <h4>Credit &amp; Loans</h4>
                 <p>Spend and borrow against what you already have.</p>
                 <span class="mega-label">Products</span>
-                <a href="../fd-backed-credit-card/index.html">FD-Backed Credit Card</a>
-                <a href="../personal-loans/index.html">Personal Loans</a>
-                <a href="../loan-against-fd/index.html">Loan Against FD</a>
-                <a href="../gold-loan/index.html">Gold Loan</a>
+                <a href="/fd-backed-credit-card">FD-Backed Credit Card</a>
+                <a href="/personal-loans">Personal Loans<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></a>
+                <a href="/loan-against-fd">Loan Against FD<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></a>
+                <a href="/gold-loan">Gold Loan<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></a>
               </div>
             </div>
-            <a class="mega-foot" href="../personal-banking/index.html">
+            <a class="mega-foot" href="/personal-banking">
               <span><h4>Personal Banking <span class="arrow">&rarr;</span></h4><p>A smarter way to manage, move, and grow your personal finances.</p></span>
             </a>
           </div>
@@ -837,45 +837,46 @@
           <div class="mega-menu">
             <div class="mega-grid">
               <div class="mega-feature">
-                <h4>Business Banking<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Coming soon</span></h4>
-                <p>Launching soon — manage your business finances at every stage of growth.</p>
-                <div class="mega-feature-item"><h5>Books</h5><p>AI-powered accounting software</p></div>
-                <div class="mega-feature-item"><h5>Payroll</h5><p>Pay your team, file taxes</p></div>
-                <a class="mega-cta" href="../contact/index.html">Get early access <span class="arrow">&rarr;</span></a>
+              <h4>For Employers</h4>
+              <p>Employee benefits, set up at zero cost to your company.</p>
+              <div class="mega-feature-item"><h5>Salary</h5><p>Accounts for every employee</p></div>
+              <div class="mega-feature-item"><h5>NPS</h5><p>Corporate NPS for your team</p></div>
+              <a class="mega-cta" href="/employers">Explore benefits <span class="arrow">&rarr;</span></a>
+            </div>
+              <div class="mega-col">
+                <h4>For Your Team</h4>
+                <p>Benefits your employees can use today.</p>
+                <span class="mega-label">Products</span>
+                <a href="/salary-accounts">Salary Accounts</a>
+                <a href="/corporate-nps">Corporate NPS</a>
+                <a href="/employee-deposits">Employee Deposits</a>
+                <a href="/corporate-cards">Corporate Cards</a>
               </div>
               <div class="mega-col">
-                <h4>Banking &amp; More</h4>
-                <p>Business accounts, yield, and capital — coming soon.</p>
+                <h4>Business Banking<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></h4>
+                <p>Accounts, cards and spend controls.</p>
                 <span class="mega-label">Products</span>
-                <a href="../business-banking/index.html">Checking &amp; Savings</a>
-                <a href="../working-capital-loans/index.html">Working Capital Loans</a>
-                <a href="../venture-debt/index.html">Venture Debt</a>
-                <a href="../treasury/index.html">Treasury</a>
+                <a href="/business-banking">Checking &amp; Savings</a>
+                <a href="/treasury">Treasury</a>
+                <a href="/credit">Business Credit Cards</a>
+                <a href="/spend-management">Spend Management</a>
               </div>
               <div class="mega-col">
-                <h4>Cards &amp; Expense Management</h4>
-                <p>Issue cards instantly and control team and vendor spend.</p>
+                <h4>Payments &amp; Invoicing<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></h4>
+                <p>Payments, invoices and accounting.</p>
                 <span class="mega-label">Products</span>
-                <a href="../credit/index.html">Business Credit Cards</a>
-                <a href="../spend-management/index.html">Spend Management</a>
+                <a href="/business-payments">Payments</a>
+                <a href="/invoicing">Invoicing</a>
+                <a href="/collections">Collections</a>
+                <a href="/accounting-integrations">Accounting Automations</a>
               </div>
               <div class="mega-col">
-                <h4>Payments &amp; Invoicing</h4>
-                <p>Send payments, create invoices, and sync your accounting tools.</p>
+                <h4>Capital<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></h4>
+                <p>Credit sized to your cash flow.</p>
                 <span class="mega-label">Products</span>
-                <a href="../business-payments/index.html">Payments</a>
-                <a href="../invoicing/index.html">Invoicing</a>
-                <a href="../accounting-integrations/index.html">Accounting Automations</a>
-                <a href="../invoice-discounting/index.html">Invoice Discounting</a>
-                <a href="../collections/index.html">Collections</a>
-              </div>
-              <div class="mega-col">
-                <h4>Intelligence</h4>
-                <p>Leverage AI to understand and manage your finances.</p>
-                <span class="mega-label">Products</span>
-                <a href="#">Command</a>
-                <a href="#">Insights</a>
-                <a href="#">API</a>
+                <a href="/working-capital-loans">Working Capital Loans</a>
+                <a href="/invoice-discounting">Invoice Discounting</a>
+                <a href="/venture-debt">Venture Debt</a>
               </div>
             </div>
           </div>
@@ -884,32 +885,30 @@
           <a href="#" class="nav-drop-trigger">Solutions <span class="caret"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
           <div class="mega-menu">
             <div class="mega-grid mega-grid-3">
-              <a class="mega-col" href="../tech-ai-startups/index.html">
-                <h4>Tech</h4><p>Spend less time on money management and more time building.</p>
+              <a class="mega-col" href="/salaried-professionals">
+                <h4>Salaried Professionals</h4><p>Save from every salary with FDs, RDs and NPS in one app.</p>
               </a>
-              <a class="mega-col" href="../vc-funds/index.html">
-                <h4>VC Funds</h4><p>Manage investments in all your portfolio companies in one place.</p>
+              <a class="mega-col" href="/senior-citizens">
+                <h4>Senior Citizens</h4><p>Higher FD rates, and every deposit tracked in one place.</p>
               </a>
-              <a class="mega-col" href="../ecommerce/index.html">
-                <h4>Ecommerce</h4><p>Get everything you need to grow your brand at every stage.</p>
+              <a class="mega-col" href="/families">
+                <h4>Families</h4><p>Plan school fees, gold and retirement for the whole family.</p>
               </a>
-              <a class="mega-col" href="../web3/index.html">
-                <h4>Crypto</h4><p>Run everything from a fast, compliant hub built for the speed of crypto.</p>
+              <a class="mega-col" href="/employers">
+                <h4>Employers</h4><p>Salary accounts and Corporate NPS for your whole team.</p>
               </a>
-              <a class="mega-col" href="../agencies-and-consultants/index.html">
-                <h4>Agencies, Consultants &amp; Firms</h4><p>Simplify your finances across every client and project.</p>
+              <a class="mega-col" href="/tech-ai-startups">
+                <h4>Startups<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></h4><p>Business banking built for founders and fast teams.</p>
               </a>
-              <a class="mega-col" href="../accounting-firms/index.html">
-                <h4>Accounting Firms</h4><p>Bring clarity to your clients and efficiency to your firm.</p>
+              <a class="mega-col" href="/agencies-and-consultants">
+                <h4>Agencies &amp; Firms<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></h4><p>Simplify your finances across every client and project.</p>
               </a>
               <div class="mega-col mega-col-more">
                 <span class="mega-label" style="margin-top:0">&amp; More</span>
-                <a href="#">SaaS</a>
-                <a href="#">LLCs</a>
-                <a href="#">Life Science</a>
-                <a href="#">Climate</a>
-                <a href="#">Real Estate &amp; Construction</a>
-                <a href="#">Healthcare Services</a>
+                <a href="/ecommerce">Ecommerce</a>
+                <a href="/vc-funds">VC Funds</a>
+                <a href="/web3">Web3 &amp; Crypto</a>
+                <a href="/accounting-firms">Accounting Firms</a>
               </div>
             </div>
           </div>
@@ -919,110 +918,105 @@
           <div class="mega-menu">
             <div class="mega-grid mega-grid-3">
               <div class="mega-col">
-                <a class="mega-head-link" href="../blog/index.html"><h4>Blog</h4><p>Practical resources, insights, and inspiration.</p></a>
+                <a class="mega-head-link" href="/blog"><h4>Blog</h4><p>Plain-language guides to every product we offer.</p></a>
                 <span class="mega-label">Jump to</span>
-                <a href="#">Starting A Business</a>
-                <a href="#">Scaling &amp; Growing</a>
-                <a href="#">Stories</a>
-                <a href="#">Company News</a>
+                <a href="/blog/fixed-deposits-recurring-deposits">FDs &amp; RDs</a>
+                <a href="/blog/gold-silver-investing">Gold &amp; Silver</a>
+                <a href="/blog/retirement-planning">Retirement &amp; NPS</a>
+                <a href="/blog/credit-cards">Credit Cards</a>
               </div>
               <div class="mega-col">
-                <h4>Perks</h4><p>Deals on the top software picks for growing businesses.</p>
+                <h4>Templates</h4><p>Free documents you can create in seconds.</p>
                 <span class="mega-label">Jump to</span>
-                <a href="#">Startup Bundle</a>
-                <a href="#">Growth Bundle</a>
-                <a href="#">Ecommerce Bundle</a>
+                <a href="/rent-receipt">Rent Receipt</a>
+                <a href="/invoice">Invoice Template</a>
+                <a href="/tools">All Free Tools</a>
               </div>
               <div class="mega-col">
-                <h4>Tools</h4><p>Free calculators, templates, and databases.</p>
+                <h4>Calculators</h4><p>Know the numbers before you book.</p>
                 <span class="mega-label">Jump to</span>
-                <a href="#">Investor Database</a>
-                <a href="#">SAFE Generator</a>
-                <a href="#">Burn Rate Calculator</a>
+                <a href="/tools/fd-calculator">FD Calculator</a>
+                <a href="/tools/rd-calculator">RD Calculator</a>
+                <a href="/tools/nps-calculator">NPS Calculator</a>
               </div>
             </div>
-            <a class="mega-foot" href="../releases/index.html"><span><h4>Product Releases <span class="arrow">&rarr;</span></h4></span></a>
+            <a class="mega-foot" href="/releases"><span><h4>Product Releases <span class="arrow">&rarr;</span></h4></span></a>
           </div>
         </div>
         <div class="nav-item">
           <a href="#" class="nav-drop-trigger">About <span class="caret"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
           <div class="mega-menu">
             <div class="mega-grid mega-grid-3">
-              <a class="mega-col" href="../about/index.html">
+              <a class="mega-col" href="/about">
                 <h4>Our Story</h4><p>The vision behind Raushco and the people helping to shape the future of banking.</p>
               </a>
               <div class="mega-col">
                 <span class="mega-label" style="margin-top:0">Connect</span>
-                <a href="#">Events</a>
-                <a href="../partnerships/index.html">Partnerships</a>
-                <a href="../jobs/index.html">Careers</a>
+                <a href="/blog">Blog</a>
+                <a href="/partnerships">Partnerships</a>
+                <a href="/jobs">Careers</a>
               </div>
               <div class="mega-col">
                 <span class="mega-label" style="margin-top:0">Support</span>
-                <a href="#">Help Center &#8599;</a>
-                <a href="#">FAQs</a>
-                <a href="#">Switch to Raushco</a>
+                <a href="mailto:contact@raushco.com">Email Support</a>
+                <a href="/faqs">FAQs</a>
+                <a href="/legal">Legal &amp; Privacy</a>
               </div>
             </div>
-            <a class="mega-foot" href="/contact/"><span><h4>Contact us <span class="arrow">&rarr;</span></h4></span></a>
+            <a class="mega-foot" href="/contact"><span><h4>Contact us <span class="arrow">&rarr;</span></h4></span></a>
           </div>
         </div>
-        <a href="../pricing/index.html" data-hidden-nav="pricing" style="display:none!important">Pricing</a>
+        <a href="/pricing" data-hidden-nav="pricing" style="display:none!important">Pricing</a>
       </div>
       <div class="nav-cta">
-        <a class="btn btn-ghost" href="https://dev.raushco.com/login">Log in</a>
-        <a class="btn btn-primary" href="https://dev.raushco.com/create-account">Open account</a>
+        <a class="btn btn-ghost" href="#">Log in</a>
+        <a class="btn btn-primary" href="#">Open account</a>
       </div>
       <button class="nav-burger" id="navBurger" aria-label="Menu">&#9776;</button>
     </div>
     <div class="nav-menu" id="navMenu">
       <span class="mega-label" style="margin:12px 0 8px;">Personal</span>
-      <a href="../savings-account/index.html">Savings Account</a>
-      <a href="../fixed-deposit/index.html">Fixed Deposits</a>
-      <a href="../recurring-deposit/index.html">Recurring Deposits</a>
-      <a href="../forex-remittance/index.html">Forex &amp; Remittance</a>
-      <a href="../gold-silver/index.html">Gold &amp; Silver</a>
-      <a href="../mutual-funds/index.html">Mutual Funds &amp; SIPs</a>
-      <a href="../bonds/index.html">Bonds</a>
-      <a href="../nps/index.html">NPS</a>
-      <a href="../corporate-nps/index.html">Corporate NPS</a>
-      <a href="../nps-vatsalya/index.html">NPS Vatsalya</a>
-      <a href="../insurance/index.html">Insurance</a>
-      <a href="../fd-backed-credit-card/index.html">FD-Backed Credit Card</a>
-      <a href="../personal-loans/index.html">Personal Loans</a>
-      <a href="../loan-against-fd/index.html">Loan Against FD</a>
-      <a href="../gold-loan/index.html">Gold Loan</a>
-      <a href="../personal-banking/index.html">Personal Banking</a>
-      <span class="mega-label" style="margin:12px 0 8px;">Business<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Coming soon</span></span>
-      <a href="../business-banking/index.html">Checking &amp; Savings</a>
-      <a href="../working-capital-loans/index.html">Working Capital Loans</a>
-      <a href="../venture-debt/index.html">Venture Debt</a>
-      <a href="../treasury/index.html">Treasury</a>
-      <a href="../credit/index.html">Business Credit Cards</a>
-      <a href="../spend-management/index.html">Spend Management</a>
-      <a href="../business-payments/index.html">Payments</a>
-      <a href="../invoicing/index.html">Invoicing</a>
-      <a href="../accounting-integrations/index.html">Accounting Automations</a>
-      <a href="../invoice-discounting/index.html">Invoice Discounting</a>
-      <a href="../collections/index.html">Collections</a>
+      <a href="/savings-account">Savings Account</a>
+      <a href="/fixed-deposit">Fixed Deposits</a>
+      <a href="/recurring-deposit">Recurring Deposits</a>
+      <a href="/forex-remittance">Forex &amp; Remittance<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></a>
+      <a href="/gold-silver">Gold &amp; Silver</a>
+      <a href="/mutual-funds">Mutual Funds &amp; SIPs<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></a>
+      <a href="/bonds">Bonds<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></a>
+      <a href="/nps">NPS</a>
+      <a href="/corporate-nps">Corporate NPS</a>
+      <a href="/nps-vatsalya">NPS Vatsalya<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></a>
+      <a href="/insurance">Insurance<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></a>
+      <a href="/fd-backed-credit-card">FD-Backed Credit Card</a>
+      <a href="/personal-loans">Personal Loans<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></a>
+      <a href="/loan-against-fd">Loan Against FD<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></a>
+      <a href="/gold-loan">Gold Loan<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></a>
+      <a href="/personal-banking">Personal Banking</a>
+      <span class="mega-label" style="margin:12px 0 8px;">Business</span>
+      <a href="/employers">For Employers</a>
+      <a href="/salary-accounts">Salary Accounts</a>
+      <a href="/corporate-nps">Corporate NPS</a>
+      <a href="/employee-deposits">Employee Deposits</a>
+      <a href="/corporate-cards">Corporate Cards</a>
+      <a href="/business-banking">Business Banking<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Soon</span></a>
       <span class="mega-label" style="margin:12px 0 8px;">Solutions</span>
-      <a href="../tech-ai-startups/index.html">Tech &amp; AI Startups</a>
-      <a href="../vc-funds/index.html">VC Funds</a>
-      <a href="../ecommerce/index.html">Ecommerce</a>
-      <a href="../web3/index.html">Web3 &amp; Crypto</a>
-      <a href="../agencies-and-consultants/index.html">Agencies &amp; Consultants</a>
-      <a href="../accounting-firms/index.html">Accounting Firms</a>
+      <a href="/salaried-professionals">Salaried Professionals</a>
+      <a href="/senior-citizens">Senior Citizens</a>
+      <a href="/families">Families</a>
+      <a href="/employers">Employers</a>
       <span class="mega-label" style="margin:12px 0 8px;">Resources</span>
-      <a href="../blog/index.html">Blog</a>
-      <a href="../releases/index.html">Product Releases</a>
+      <a href="/blog">Blog</a>
+      <a href="/tools">Free Tools</a>
+      <a href="/releases">Product Releases</a>
       <span class="mega-label" style="margin:12px 0 8px;">About</span>
-      <a href="../about/index.html">Company</a>
-      <a href="../jobs/index.html">Careers</a>
-      <a href="../partnerships/index.html">Partnerships</a>
-      <a href="../contact/index.html">Contact us</a>
-      <a href="../pricing/index.html" data-hidden-nav="pricing" style="display:none!important">Pricing</a>
-      <a class="btn btn-ghost" href="https://dev.raushco.com/login">Log in</a>
-      <a class="btn btn-primary" href="https://dev.raushco.com/create-account">Open account</a>
+      <a href="/about">Company</a>
+      <a href="/jobs">Careers</a>
+      <a href="/partnerships">Partnerships</a>
+      <a href="/faqs">FAQs</a>
+      <a href="/contact">Contact us</a>
+      <a href="/pricing" data-hidden-nav="pricing" style="display:none!important">Pricing</a>
+      <a class="btn btn-ghost" href="#">Log in</a>
+      <a class="btn btn-primary" href="#">Open account</a>
     </div>
   </nav>
 
@@ -1033,18 +1027,18 @@
     <div class="bb-hero-inner">
       <span class="soon-pill">Coming soon</span>
       <h1>Effortless invoicing built into your business accounts</h1>
-      <p class="bb-hero-sub">Send invoices and get paid straight into the same account you already bank with. Launching soon.</p>
+      <p class="bb-hero-sub">Send invoices and get paid straight into the same account you already bank with.</p>
       <div class="bb-hero-cta">
-        <form class="bb-email-pill" onsubmit="location.href='../contact/index.html';return false;">
+        <form class="bb-email-pill" onsubmit="location.href='/contact';return false;">
           <label for="ivEmail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Email address</label>
           <input id="ivEmail" type="email" placeholder="Enter your email" required>
           <button type="submit" class="btn btn-primary">Get early access</button>
         </form>
-        <a class="bb-cta-secondary" href="../contact/index.html">Contact sales</a>
+        <a class="bb-cta-secondary" href="/contact">Contact sales</a>
       </div>
     </div>
     <div class="bb-hero-visual" aria-hidden="true">
-      <div class="bb-hv-layer bb-hv-mask"><img src="../assets/images/ui/biz-invoice-h.jpg" alt="Raushco invoicing dashboard" loading="eager"></div>
+      <div class="bb-hv-layer bb-hv-mask"><img src="/assets/images/ui/biz-invoice-h.jpg" alt="Raushco invoicing dashboard" loading="eager"></div>
     </div>
     <div class="hero-note-track">
       <div class="hero-note-wrap"><span class="hero-note">Raushco is a fintech platform, not a bank. Deposit and card products are provided through our partner banks and NBFCs.</span></div>
@@ -1065,7 +1059,7 @@
           </ul>
           <a class="bb-cta-pill" href="mailto:contact@raushco.com">Explore invoicing</a>
         </div>
-        <div class="bb-split-media"><img src="../assets/images/ui/biz-invoice-p.jpg" alt="Raushco invoice creation"></div>
+        <div class="bb-split-media"><img src="/assets/images/ui/biz-invoice-p.jpg" alt="Raushco invoice creation"></div>
       </div>
     </div>
   </section>
@@ -1081,7 +1075,7 @@
             <li><svg width="12" height="14" viewBox="0 0 12 14" fill="none"><path d="M2 7l3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>A saved customer list so you never re-enter details</li>
           </ul>
         </div>
-        <div class="bb-split-media"><img src="../assets/images/ui/biz-invoice-p.jpg" alt="Raushco recurring invoices"></div>
+        <div class="bb-split-media"><img src="/assets/images/ui/biz-invoice-p.jpg" alt="Raushco recurring invoices"></div>
       </div>
     </div>
   </section>
@@ -1093,7 +1087,7 @@
           <hr class="bb-split-divider">
           <p class="single">Payments reconcile automatically against the invoice they're for, with scoped team permissions and a direct sync to your accounting tools — no spreadsheet required.</p>
         </div>
-        <div class="bb-split-media"><img src="../assets/images/ui/biz-collect-p.jpg" alt="Raushco invoice reconciliation"></div>
+        <div class="bb-split-media"><img src="/assets/images/ui/biz-collect-p.jpg" alt="Raushco invoice reconciliation"></div>
       </div>
     </div>
   </section>
@@ -1132,50 +1126,50 @@
       <h2 class="bb-wayfind-head reveal">Everything you need to run your finances in one place</h2>
       <div class="bb-wayfind-grid bb-wayfind-grid-6 reveal">
         <div class="bb-wayfind-card">
-          <div class="bb-wf-img"><img src="../assets/images/ui/biz-dash-w.jpg" alt="Business banking"></div>
+          <div class="bb-wf-img"><img src="/assets/images/ui/biz-dash-w.jpg" alt="Business banking"></div>
           <div class="bb-wayfind-card-body">
             <div><h3>Business banking<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Coming soon</span></h3><p>Checking and savings built for teams.</p></div>
-            <a class="bb-wf-link" href="../business-banking/index.html" aria-label="Business banking"></a>
+            <a class="bb-wf-link" href="/business-banking" aria-label="Business banking"></a>
             <span class="bb-wf-arrow"><svg width="14" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </div>
         <div class="bb-wayfind-card">
-          <div class="bb-wf-img"><img src="../assets/images/ui/biz-treasury-w.jpg" alt="Treasury"></div>
+          <div class="bb-wf-img"><img src="/assets/images/ui/biz-treasury-w.jpg" alt="Treasury"></div>
           <div class="bb-wayfind-card-body">
             <div><h3>Treasury<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Coming soon</span></h3><p>Earn yield on idle cash, same-day access.</p></div>
-            <a class="bb-wf-link" href="../treasury/index.html" aria-label="Treasury"></a>
+            <a class="bb-wf-link" href="/treasury" aria-label="Treasury"></a>
             <span class="bb-wf-arrow"><svg width="14" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </div>
         <div class="bb-wayfind-card">
-          <div class="bb-wf-img"><img src="../assets/images/ui/biz-cards-w.jpg" alt="Corporate card"></div>
+          <div class="bb-wf-img"><img src="/assets/images/ui/biz-cards-w.jpg" alt="Corporate card"></div>
           <div class="bb-wayfind-card-body">
             <div><h3>Corporate card<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Coming soon</span></h3><p>Unlimited 1.5% cashback, limits that scale.</p></div>
-            <a class="bb-wf-link" href="../credit/index.html" aria-label="Corporate card"></a>
+            <a class="bb-wf-link" href="/credit" aria-label="Corporate card"></a>
             <span class="bb-wf-arrow"><svg width="14" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </div>
         <div class="bb-wayfind-card">
-          <div class="bb-wf-img"><img src="../assets/images/ui/biz-dash-w.jpg" alt="Spend management"></div>
+          <div class="bb-wf-img"><img src="/assets/images/ui/biz-dash-w.jpg" alt="Spend management"></div>
           <div class="bb-wayfind-card-body">
             <div><h3>Spend management<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Coming soon</span></h3><p>Budgets and cards for your whole team.</p></div>
-            <a class="bb-wf-link" href="../spend-management/index.html" aria-label="Spend management"></a>
+            <a class="bb-wf-link" href="/spend-management" aria-label="Spend management"></a>
             <span class="bb-wf-arrow"><svg width="14" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </div>
         <div class="bb-wayfind-card">
-          <div class="bb-wf-img"><img src="../assets/images/ui/biz-loan-w.jpg" alt="Working capital loans"></div>
+          <div class="bb-wf-img"><img src="/assets/images/ui/biz-loan-w.jpg" alt="Working capital loans"></div>
           <div class="bb-wayfind-card-body">
             <div><h3>Working capital loans<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Coming soon</span></h3><p>Sized to your own cash flow.</p></div>
-            <a class="bb-wf-link" href="../working-capital-loans/index.html" aria-label="Working capital loans"></a>
+            <a class="bb-wf-link" href="/working-capital-loans" aria-label="Working capital loans"></a>
             <span class="bb-wf-arrow"><svg width="14" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </div>
         <div class="bb-wayfind-card">
-          <div class="bb-wf-img"><img src="../assets/images/ui/venture-w.jpg" alt="Venture debt"></div>
+          <div class="bb-wf-img"><img src="/assets/images/ui/venture-w.jpg" alt="Venture debt"></div>
           <div class="bb-wayfind-card-body">
             <div><h3>Venture debt<span class="soon-tag" style="display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#ECEBFF;color:#4B4BC8;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.5;vertical-align:middle;text-transform:none">Coming soon</span></h3><p>Extend your runway with minimal dilution.</p></div>
-            <a class="bb-wf-link" href="../venture-debt/index.html" aria-label="Venture debt"></a>
+            <a class="bb-wf-link" href="/venture-debt" aria-label="Venture debt"></a>
             <span class="bb-wf-arrow"><svg width="14" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </div>
@@ -1188,7 +1182,7 @@
     <div class="wrap bb-cta-band-inner reveal">
       <h2>Invoicing and finance tools that scale with you</h2>
       <p class="sub">Invoicing is included on every Raushco plan, including the free one.</p>
-      <a class="btn btn-primary btn-lg" href="../pricing/index.html">See pricing</a>
+      <a class="btn btn-primary btn-lg" href="/pricing">See pricing</a>
     </div>
   </section>
 
@@ -1230,7 +1224,7 @@
     <div class="wrap bb-cta-band-inner reveal">
       <h2>Business banking is coming soon</h2>
       <p class="sub">Be the first to send invoices when we launch.</p>
-      <a class="btn btn-primary btn-lg" href="../contact/index.html">Get early access</a>
+      <a class="btn btn-primary btn-lg" href="/contact">Get early access</a>
     </div>
   </section>
 
@@ -1239,44 +1233,44 @@
     <div class="wrap">
       <div class="foot-grid">
         <div class="foot-col">
-          <a href="../index.html#top" style="margin-bottom:12px; display:inline-flex;">
-            <img src="../assets/brand/Subtract.png" alt="Raushco" style="filter:brightness(0) invert(1); width:28px; height:28px;">
+          <a href="/#top" style="margin-bottom:12px; display:inline-flex;">
+            <img src="/assets/brand/Subtract.png" alt="Raushco" style="filter:brightness(0) invert(1); width:28px; height:28px;">
           </a>
         </div>
         <div class="foot-col">
           <h5>Banking</h5>
-          <a href="../personal-banking/index.html">Personal banking</a>
-          <a href="../index.html#product">Goals</a>
-          <a href="../index.html#product">Fixed &amp; recurring deposits</a>
-          <a href="../index.html#product">Gold &amp; silver</a>
-          <a href="../index.html#product">FD-backed credit card</a>
+          <a href="/personal-banking">Personal banking</a>
+          <a href="/#product">Goals</a>
+          <a href="/#product">Fixed &amp; recurring deposits</a>
+          <a href="/#product">Gold &amp; silver</a>
+          <a href="/#product">FD-backed credit card</a>
         </div>
         <div class="foot-col">
           <h5>Platform</h5>
-          <a href="../pricing/index.html">Pricing</a>
-          <a href="../index.html#product">Bill pay</a>
-          <a href="../index.html#product">Tax filing</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/#product">Bill pay</a>
+          <a href="/#product">Tax filing</a>
         </div>
         <div class="foot-col">
           <h5>Resources</h5>
-          <a href="../index.html#resources">Help center</a>
-          <a href="../index.html#security">Security</a>
-          <a href="../blog/index.html">Blog</a>
-          <a href="../index.html#guides">Guides</a>
+          <a href="/#resources">Help center</a>
+          <a href="/#security">Security</a>
+          <a href="/blog">Blog</a>
+          <a href="/#guides">Guides</a>
         </div>
         <div class="foot-col">
           <h5>Company</h5>
-          <a href="../about/index.html">About</a>
-          <a href="../jobs/index.html">Careers</a>
-          <a href="../partnerships/index.html">Partners</a>
-          <a href="../contact/index.html">Contact</a>
+          <a href="/about">About</a>
+          <a href="/jobs">Careers</a>
+          <a href="/partnerships">Partners</a>
+          <a href="/contact">Contact</a>
         </div>
       </div>
       <div class="foot-bottom">
         <span>© 2026 Raushco. All rights reserved.</span>
         <span style="display:flex; gap:20px;">
-          <a href="../legal/privacy/index.html">Privacy</a>
-          <a href="../index.html#terms">Terms</a>
+          <a href="/legal/privacy">Privacy</a>
+          <a href="/#terms">Terms</a>
         </span>
       </div>
     </div>
@@ -1494,7 +1488,7 @@
     <button type="button" class="qr-modal-close" id="qrModalClose" aria-label="Close">&times;</button>
     <h3 id="qrModalTitle">Get the Raushco app</h3>
     <p>Scan the QR code with your phone's camera to download the app and open your account.</p>
-    <div class="qr-modal-code"><img src="../assets/images/app-download-qr.png" alt="QR code to download the Raushco app" width="176" height="176"></div>
+    <div class="qr-modal-code"><img src="/assets/images/app-download-qr.png" alt="QR code to download the Raushco app" width="176" height="176"></div>
   </div>
 </div>
 <script>
